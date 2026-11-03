@@ -9,7 +9,7 @@
 [![Vercel Deployment](https://img.shields.io/badge/Vercel-Serverless-black.svg?logo=vercel&logoColor=white)](https://vercel.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-> **Live Production Dashboard:** [https://customer-support-agent-darshil.vercel.app](https://customer-support-agent-darshil.vercel.app)
+> **Live Production Dashboard:** [https://customer-support-agent-dpbyte.vercel.app](https://customer-support-agent-dpbyte.vercel.app)
 
 TriageFlow is a lightweight, low-latency ($<80\text{ms}$) ticket preprocessing and automated routing microservice. It intercepts raw, noisy customer messages, corrects typos using Levenshtein candidate generation and Laplace-smoothed bigram probability models, extracts high-density critical clauses to prune conversational preamble, and routes queries via a Multinomial Naive Bayes classifier before dispatching a condensed payload to LLMs for automated resolution.
 
@@ -260,7 +260,7 @@ This repository is structured for zero-configuration deployment on Vercel Server
 
 > **TriageFlow: Ticket Normalization & Intelligent Routing Microservice**  
 > *Python, FastAPI, Scikit-Learn, JavaScript, Docker, Vercel Serverless*  
-> [Live Demo](https://customer-support-agent-darshil.vercel.app) | [GitHub Repository](https://github.com/darshilpawar04-hub/customer-support-agent)
+> [Live Demo](https://customer-support-agent-dpbyte.vercel.app) | [GitHub Repository](https://github.com/darshilpawar04-hub/customer-support-agent)
 > - Architected an asynchronous NLP pipeline delivering **94.8% classification accuracy** and **86.5% typo recovery** across 5 enterprise ticketing categories with **$<80\text{ms}$ p95 latency**.
 > - Designed an N-gram typicality and TF-IDF critical clause extraction algorithm to prune conversational rambling, **reducing downstream LLM token consumption by up to 50%**.
 > - Implemented context-aware spelling correction combining **Levenshtein candidate generation** and **Laplace-smoothed bigram probability modeling** to handle out-of-vocabulary ticketing queries.

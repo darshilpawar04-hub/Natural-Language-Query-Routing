@@ -8,7 +8,7 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 import json
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from typing import Dict, Any, Optional
@@ -17,9 +17,10 @@ from src.pipeline.coordinator import PipelineCoordinator
 from src.config import DEPARTMENT_MAPPING, CONFIDENCE_THRESHOLD, MODELS_DIR
 
 app = FastAPI(
-    title="Intelligent Customer Support Agent API",
+    title="TriageFlow API",
     description="Vercel Serverless Backend for NLP Auto-Correct and Query Routing",
-    version="1.0.0"
+    version="1.0.0",
+    redirect_slashes=False
 )
 
 app.add_middleware(
@@ -30,7 +31,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Load artifacts into memory
+# Load artifacts into memory once on cold start
 coordinator = PipelineCoordinator()
 coordinator.load_artifacts()
 
@@ -44,24 +45,35 @@ class UpdateMappingRequest(BaseModel):
     threshold: Optional[float] = None
 
 
+@app.get("/")
 @app.get("/api")
+@app.get("/api/")
+@app.get("/health")
 @app.get("/api/health")
 def health():
     return {
         "status": "online",
-        "service": "customer-support-agent",
+        "service": "TriageFlow",
         "version": "1.0.0"
     }
 
 
+# Support both /process and /api/process (with and without trailing slashes)
+@app.post("/process")
+@app.post("/process/")
 @app.post("/api/process")
+@app.post("/api/process/")
 def process_message(request: ProcessRequest):
-    if not request.message.strip():
+    if not request.message or not request.message.strip():
         raise HTTPException(status_code=400, detail="Message cannot be empty.")
     return coordinator.process_message(request.message)
 
 
+# Support both /config and /api/config
+@app.get("/config")
+@app.get("/config/")
 @app.get("/api/config")
+@app.get("/api/config/")
 def get_config():
     return {
         "department_mapping": coordinator.classifier.department_mapping if coordinator.classifier else DEPARTMENT_MAPPING,
@@ -70,7 +82,10 @@ def get_config():
     }
 
 
+@app.post("/config")
+@app.post("/config/")
 @app.post("/api/config")
+@app.post("/api/config/")
 def update_config(req: UpdateMappingRequest):
     if coordinator.classifier:
         if req.mapping:
@@ -84,7 +99,11 @@ def update_config(req: UpdateMappingRequest):
     }
 
 
+# Support both /metrics and /api/metrics
+@app.get("/metrics")
+@app.get("/metrics/")
 @app.get("/api/metrics")
+@app.get("/api/metrics/")
 def get_metrics():
     metrics_path = MODELS_DIR / "evaluation_report.json"
     cv_metrics_path = MODELS_DIR / "metrics.json"
