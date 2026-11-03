@@ -1,0 +1,164 @@
+[
+  {
+    "id": 1,
+    "raw_text": "my paymnet failed at chekout and i cant recieve my refund for invioce 1024",
+    "expected_clean": "my payment failed at checkout and i cant receive my refund for invoice 1024",
+    "target_category": "Billing",
+    "expected_department": "Finance & Billing Support",
+    "typos": [
+      "paymnet",
+      "chekout",
+      "recieve",
+      "invioce"
+    ],
+    "corrections": {
+      "paymnet": "payment",
+      "chekout": "checkout",
+      "recieve": "receive",
+      "invioce": "invoice"
+    }
+  },
+  {
+    "id": 2,
+    "raw_text": "the mobil app keeps crashin whenevr i open setings on my iphon",
+    "expected_clean": "the mobile app keeps crashing whenever i open settings on my iphone",
+    "target_category": "Technical Issue",
+    "expected_department": "Engineering & Technical Support",
+    "typos": [
+      "mobil",
+      "crashin",
+      "whenevr",
+      "setings",
+      "iphon"
+    ],
+    "corrections": {
+      "mobil": "mobile",
+      "crashin": "crashing",
+      "whenevr": "whenever",
+      "setings": "settings",
+      "iphon": "iphone"
+    }
+  },
+  {
+    "id": 3,
+    "raw_text": "i forgot my passwrd and the reset mesage is not arivin in my inbx",
+    "expected_clean": "i forgot my password and the reset message is not arriving in my inbox",
+    "target_category": "Account Access",
+    "expected_department": "Account Security & Identity Team",
+    "typos": [
+      "passwrd",
+      "mesage",
+      "arivin",
+      "inbx"
+    ],
+    "corrections": {
+      "passwrd": "password",
+      "mesage": "message",
+      "arivin": "arriving",
+      "inbx": "inbox"
+    }
+  },
+  {
+    "id": 4,
+    "raw_text": "my pacakge was suposed to arriv yestarday but the trackng shows delayed",
+    "expected_clean": "my package was supposed to arrive yesterday but the tracking shows delayed",
+    "target_category": "Delivery",
+    "expected_department": "Logistics & Fulfillment Team",
+    "typos": [
+      "pacakge",
+      "suposed",
+      "arriv",
+      "yestarday",
+      "trackng"
+    ],
+    "corrections": {
+      "pacakge": "package",
+      "suposed": "supposed",
+      "arriv": "arrive",
+      "yestarday": "yesterday",
+      "trackng": "tracking"
+    }
+  },
+  {
+    "id": 5,
+    "raw_text": "wat are the pricin plans and featur difrences for anual subcription",
+    "expected_clean": "what are the pricing plans and feature differences for annual subscription",
+    "target_category": "General Enquiry",
+    "expected_department": "Customer Care & General Services",
+    "typos": [
+      "wat",
+      "pricin",
+      "featur",
+      "difrences",
+      "anual",
+      "subcription"
+    ],
+    "corrections": {
+      "wat": "what",
+      "pricin": "pricing",
+      "featur": "feature",
+      "difrences": "differences",
+      "anual": "annual",
+      "subcription": "subscription"
+    }
+  },
+  {
+    "id": 6,
+    "raw_text": "Hey so basically I was having breakfast and checked my card and noticed an unkown charge of $45 for subcription renewl that i did not authroize, please cancil this immediately and refund my money.",
+    "expected_clean": "Hey so basically I was having breakfast and checked my card and noticed an unknown charge of $45 for subscription renewal that i did not authorize, please cancel this immediately and refund my money.",
+    "target_category": "Billing",
+    "expected_department": "Finance & Billing Support",
+    "typos": [
+      "unkown",
+      "subcription",
+      "renewl",
+      "authroize",
+      "cancil"
+    ],
+    "corrections": {
+      "unkown": "unknown",
+      "subcription": "subscription",
+      "renewl": "renewal",
+      "authroize": "authorize",
+      "cancil": "cancel"
+    }
+  },
+  {
+    "id": 7,
+    "raw_text": "sever internal errror 500 when uploding large files to the cloud dashbord",
+    "expected_clean": "server internal error 500 when uploading large files to the cloud dashboard",
+    "target_category": "Technical Issue",
+    "expected_department": "Engineering & Technical Support",
+    "typos": [
+      "sever",
+      "errror",
+      "uploding",
+      "dashbord"
+    ],
+    "corrections": {
+      "sever": "server",
+      "errror": "error",
+      "uploding": "uploading",
+      "dashbord": "dashboard"
+    }
+  },
+  {
+    "id": 8,
+    "raw_text": "the delivry corier left the pakage in the rain and now the item is damagd",
+    "expected_clean": "the delivery courier left the package in the rain and now the item is damaged",
+    "target_category": "Delivery",
+    "expected_department": "Logistics & Fulfillment Team",
+    "typos": [
+      "delivry",
+      "corier",
+      "pakage",
+      "damagd"
+    ],
+    "corrections": {
+      "delivry": "delivery",
+      "corier": "courier",
+      "pakage": "package",
+      "damagd": "damaged"
+    }
+  }
+]

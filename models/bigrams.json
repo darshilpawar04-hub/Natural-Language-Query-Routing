@@ -1,0 +1,3284 @@
+{
+  "what": {
+    "is": 8,
+    "payment": 2,
+    "paperwork": 2,
+    "are": 4
+  },
+  "is": {
+    "your": 4,
+    "broken": 2,
+    "not": 4,
+    "completely": 2,
+    "there": 4,
+    "required": 2,
+    "missing": 2,
+    "correct": 2,
+    "the": 6,
+    "on": 2,
+    "grayed": 2,
+    "fine": 2,
+    "dispatched": 2,
+    "a": 2,
+    "extremely": 2,
+    "already": 2,
+    "deactivated": 2
+  },
+  "your": {
+    "standard": 2,
+    "prompt": 23,
+    "time": 23,
+    "vendor": 2,
+    "sales": 2,
+    "service": 4,
+    "customer": 2,
+    "comprehensive": 2,
+    "company": 2,
+    "platform": 2,
+    "software": 4,
+    "starter": 2
+  },
+  "standard": {
+    "return": 2,
+    "business": 2
+  },
+  "return": {
+    "and": 4,
+    "label": 2
+  },
+  "and": {
+    "warranty": 2,
+    "camera": 2,
+    "purchase": 2,
+    "generates": 2,
+    "crashes": 2,
+    "help": 23,
+    "still": 2,
+    "firefox": 2,
+    "we": 2,
+    "soc2": 2,
+    "the": 12,
+    "cannot": 4,
+    "tax": 2,
+    "yields": 2,
+    "erase": 2,
+    "will": 2,
+    "where": 2,
+    "stop": 2,
+    "now": 4,
+    "terminates": 2,
+    "weekend": 2,
+    "terms": 2,
+    "how": 2,
+    "devices": 2,
+    "hipaa": 2,
+    "crushed": 2,
+    "several": 2,
+    "administrative": 2,
+    "corrupted": 2,
+    "german": 2,
+    "software": 2,
+    "node": 2,
+    "keeps": 2,
+    "get": 2,
+    "students": 2,
+    "download": 2,
+    "update": 2,
+    "proforma": 2,
+    "enterprise": 2
+  },
+  "warranty": {
+    "policy": 2
+  },
+  "policy": {
+    "for": 2,
+    "and": 2,
+    "regarding": 2
+  },
+  "for": {
+    "hardware": 2,
+    "your": 23,
+    "the": 6,
+    "an": 2,
+    "my": 10,
+    "company": 2,
+    "terms": 2,
+    "any": 2,
+    "over": 2,
+    "new": 2,
+    "order": 4,
+    "agency": 2,
+    "this": 4,
+    "invoice": 2,
+    "upcoming": 2,
+    "python": 2,
+    "non-profit": 2,
+    "guaranteed": 2
+  },
+  "hardware": {
+    "accessories": 2
+  },
+  "to": {
+    "customer": 18,
+    "be": 4,
+    "merge": 2,
+    "an": 4,
+    "the": 10,
+    "me": 26,
+    "csv": 2,
+    "annual": 2,
+    "get": 2,
+    "hearing": 11,
+    "reset": 2,
+    "sign": 2,
+    "resident": 2,
+    "renew": 2,
+    "upload": 2,
+    "my": 8,
+    "discontinue": 2,
+    "leave": 2,
+    "login": 2,
+    "resolve": 15,
+    "our": 2,
+    "address": 2,
+    "dispute": 2,
+    "apply": 2,
+    "enable": 2,
+    "another": 2,
+    "date": 2,
+    "25": 2,
+    "dark": 2,
+    "hold": 2,
+    "initiate": 2,
+    "change": 4,
+    "a": 2,
+    "authenticate": 2
+  },
+  "customer": {
+    "care": 18,
+    "accounts": 2,
+    "support": 2
+  },
+  "care": {
+    "my": 2,
+    "i": 6,
+    "real-time": 1,
+    "the": 1,
+    "what": 1,
+    "whenever": 1,
+    "why": 2,
+    "hello": 1,
+    "how": 1,
+    "please": 1,
+    "where": 1
+  },
+  "my": {
+    "auto-renew": 2,
+    "card": 4,
+    "company": 4,
+    "bank": 2,
+    "teammate": 2,
+    "android": 2,
+    "account": 18,
+    "inbox": 2,
+    "phone": 8,
+    "last": 2,
+    "profile": 4,
+    "house": 2,
+    "personal": 2,
+    "payment": 4,
+    "current": 2,
+    "order": 6,
+    "credit": 4,
+    "international": 2,
+    "pc": 2,
+    "recurring": 2,
+    "annual": 2,
+    "offline": 2,
+    "project": 2,
+    "security": 2,
+    "password": 2,
+    "identity": 2,
+    "package": 4,
+    "front": 2,
+    "data": 4,
+    "neighbor": 2,
+    "dashboard": 2,
+    "shipment": 4,
+    "apartment": 2,
+    "parcel": 2,
+    "banking": 2,
+    "email": 2,
+    "third-party": 2,
+    "delivery": 6,
+    "payments": 2,
+    "monthly": 2,
+    "membership": 2,
+    "money": 2,
+    "confirmation": 2,
+    "subscription": 2,
+    "received": 2,
+    "username": 2,
+    "registered": 2,
+    "upcoming": 2,
+    "old": 2,
+    "complete": 2,
+    "login": 2,
+    "contact": 2
+  },
+  "auto-renew": {
+    "was": 2
+  },
+  "was": {
+    "supposed": 2,
+    "still": 4,
+    "debited": 2,
+    "home": 2,
+    "here": 2,
+    "declined": 2,
+    "marked": 2,
+    "not": 2,
+    "returned": 2,
+    "sent": 2,
+    "opened": 2,
+    "deducted": 2,
+    "delivered": 2,
+    "compromised": 2,
+    "charged": 2,
+    "overcharged": 2,
+    "my": 2
+  },
+  "supposed": {
+    "to": 2
+  },
+  "be": {
+    "disabled": 2,
+    "suspended": 2,
+    "deployed": 2,
+    "out": 2,
+    "clicked": 2
+  },
+  "disabled": {
+    "but": 2
+  },
+  "but": {
+    "i": 6,
+    "nobody": 2,
+    "the": 6,
+    "was": 2,
+    "got": 2,
+    "my": 2
+  },
+  "i": {
+    "was": 8,
+    "need": 22,
+    "have": 18,
+    "import": 2,
+    "switch": 2,
+    "appreciate": 23,
+    "cannot": 4,
+    "requested": 2,
+    "claim": 2,
+    "forgot": 4,
+    "lost": 2,
+    "unlock": 2,
+    "found": 2,
+    "can": 4,
+    "schedule": 4,
+    "view": 4,
+    "am": 12,
+    "try": 2,
+    "tap": 2,
+    "no": 2,
+    "set": 2,
+    "read": 2,
+    "changed": 2,
+    "never": 2,
+    "export": 2,
+    "decide": 2,
+    "instruct": 2,
+    "confirm": 2,
+    "pick": 2,
+    "did": 2,
+    "want": 6,
+    "revoke": 2,
+    "do": 2,
+    "transfer": 2,
+    "tried": 2,
+    "noticed": 2,
+    "click": 2,
+    "change": 2,
+    "sign": 2,
+    "cancelled": 2,
+    "will": 2,
+    "received": 4,
+    "ordered": 4,
+    "suspect": 2,
+    "used": 2,
+    "paid": 2,
+    "made": 2
+  },
+  "still": {
+    "charged": 2,
+    "have": 2,
+    "billed": 2,
+    "says": 2
+  },
+  "charged": {
+    "yesterday": 2,
+    "twice": 2
+  },
+  "yesterday": {
+    "please": 1,
+    "but": 2
+  },
+  "please": {
+    "advise": 27,
+    "reactivate": 2,
+    "help": 13,
+    "delete": 2,
+    "update": 2,
+    "cancel": 2,
+    "reverse": 2,
+    "check": 2,
+    "resend": 2,
+    "process": 2,
+    "fix": 2
+  },
+  "advise": {
+    "on": 27
+  },
+  "on": {
+    "the": 41,
+    "google": 2,
+    "my": 12,
+    "file": 2,
+    "startup": 2,
+    "transit": 2,
+    "ios": 4,
+    "hold": 2,
+    "line": 2,
+    "mobile": 2
+  },
+  "the": {
+    "next": 27,
+    "microphone": 2,
+    "web": 4,
+    "same": 4,
+    "tracking": 4,
+    "confirmation": 2,
+    "header": 2,
+    "export": 2,
+    "application": 4,
+    "discounted": 2,
+    "funds": 2,
+    "video": 2,
+    "portal": 2,
+    "30-day": 2,
+    "company": 2,
+    "master": 2,
+    "password": 4,
+    "2fa": 2,
+    "invoice": 2,
+    "courier": 2,
+    "delivery": 8,
+    "tool": 2,
+    "link": 2,
+    "payment": 4,
+    "desktop": 2,
+    "public": 2,
+    "package": 8,
+    "latest": 2,
+    "sync": 2,
+    "mobile": 2,
+    "settings": 2,
+    "answers": 2,
+    "print": 2,
+    "process": 2,
+    "maximum": 2,
+    "standard": 2,
+    "platform": 2,
+    "future": 2,
+    "parcel": 2,
+    "back": 2,
+    "actual": 2,
+    "maintenance": 2,
+    "expected": 2,
+    "policy": 2,
+    "service": 2,
+    "sender": 2,
+    "postal": 2,
+    "local": 4,
+    "billing": 2,
+    "box": 2,
+    "security": 2,
+    "outer": 2,
+    "ssl": 2,
+    "transaction": 2,
+    "amount": 2,
+    "phone": 2,
+    "project": 2,
+    "login": 2,
+    "warehouse": 2,
+    "gallery": 2,
+    "developer": 2,
+    "screen": 2,
+    "browser": 2,
+    "system": 2,
+    "analytics": 2,
+    "rain": 2,
+    "driver": 2,
+    "lawn": 2,
+    "website": 2,
+    "verification": 4,
+    "depot": 2,
+    "scheduled": 2,
+    "buttons": 2,
+    "checkout": 2,
+    "wrong": 4,
+    "email": 2,
+    "one-time": 2,
+    "items": 2,
+    "primary": 2,
+    "promo": 2,
+    "last": 2,
+    "annual": 2,
+    "key": 2
+  },
+  "next": {
+    "steps": 27
+  },
+  "need": {
+    "to": 12,
+    "a": 4,
+    "an": 2,
+    "it": 4,
+    "expedited": 2
+  },
+  "merge": {
+    "two": 2
+  },
+  "two": {
+    "separate": 2,
+    "of": 2,
+    "minutes": 2,
+    "days": 2
+  },
+  "separate": {
+    "customer": 2
+  },
+  "accounts": {
+    "into": 2
+  },
+  "into": {
+    "a": 2
+  },
+  "a": {
+    "single": 2,
+    "refund": 8,
+    "full": 2,
+    "copy": 2,
+    "notice": 2,
+    "major": 2,
+    "free": 4,
+    "live": 2,
+    "hold": 2,
+    "500": 2,
+    "government": 2,
+    "week": 2,
+    "network": 2,
+    "charge": 2,
+    "discount": 2,
+    "replacement": 2,
+    "script": 2,
+    "404": 2,
+    "duplicate": 2,
+    "session": 4,
+    "fresh": 2,
+    "login": 2,
+    "return": 2,
+    "prepaid": 2,
+    "specific": 2,
+    "glitch": 2,
+    "payment": 2,
+    "formal": 2
+  },
+  "single": {
+    "master": 2,
+    "sign-on": 2
+  },
+  "master": {
+    "profile": 2,
+    "admin": 2
+  },
+  "hey": {
+    "guys": 25
+  },
+  "guys": {
+    "so": 25
+  },
+  "so": {
+    "basically": 25,
+    "our": 2,
+    "i": 2,
+    "the": 2
+  },
+  "basically": {
+    "the": 6,
+    "what": 1,
+    "i": 8,
+    "my": 1,
+    "where": 1,
+    "getting": 1,
+    "can": 3,
+    "please": 1,
+    "do": 1,
+    "part": 1,
+    "how": 1
+  },
+  "microphone": {
+    "and": 2
+  },
+  "camera": {
+    "test": 2
+  },
+  "test": {
+    "fails": 2
+  },
+  "fails": {
+    "in": 2,
+    "thanks": 1
+  },
+  "in": {
+    "the": 12,
+    "because": 2,
+    "my": 8,
+    "kindly": 1,
+    "spam": 2,
+    "compliance": 2,
+    "our": 2,
+    "real-time": 2
+  },
+  "web": {
+    "app": 4
+  },
+  "app": {
+    "during": 2,
+    "keeps": 2,
+    "since": 2
+  },
+  "during": {
+    "live": 2,
+    "renewal": 2,
+    "checkout": 2
+  },
+  "live": {
+    "onboarding": 2,
+    "product": 2
+  },
+  "onboarding": {
+    "please": 1,
+    "webinars": 2
+  },
+  "payment": {
+    "options": 2,
+    "i": 3,
+    "method": 2,
+    "looking": 1,
+    "system": 2,
+    "failed": 2,
+    "receipts": 2,
+    "two": 2,
+    "pending": 2
+  },
+  "options": {
+    "do": 2
+  },
+  "do": {
+    "you": 14,
+    "i": 8,
+    "not": 2
+  },
+  "you": {
+    "support": 2,
+    "accept": 2,
+    "provide": 6,
+    "send": 2,
+    "retry": 2,
+    "release": 2,
+    "please": 2,
+    "help": 2,
+    "offer": 4,
+    "have": 2,
+    "look": 2
+  },
+  "support": {
+    "do": 2,
+    "staff": 14,
+    "manually": 2,
+    "operating": 2,
+    "team": 10,
+    "multi-language": 2
+  },
+  "accept": {
+    "ach": 2,
+    "it": 2
+  },
+  "ach": {
+    "bank": 2
+  },
+  "bank": {
+    "transfers": 2,
+    "account": 2
+  },
+  "transfers": {
+    "and": 2
+  },
+  "purchase": {
+    "orders": 2
+  },
+  "orders": {
+    "thanks": 1
+  },
+  "thanks": {
+    "for": 23
+  },
+  "prompt": {
+    "assistance": 23
+  },
+  "refund": {
+    "because": 2,
+    "five": 2,
+    "for": 4,
+    "my": 2,
+    "immediately": 2
+  },
+  "because": {
+    "my": 4,
+    "it": 2,
+    "nobody": 2,
+    "i": 6,
+    "the": 4
+  },
+  "card": {
+    "was": 4,
+    "has": 2,
+    "balance": 2,
+    "statement": 2
+  },
+  "debited": {
+    "twice": 2
+  },
+  "twice": {
+    "for": 4
+  },
+  "same": {
+    "transaction": 2,
+    "workspace": 2
+  },
+  "have": {
+    "an": 18,
+    "not": 2,
+    "any": 2
+  },
+  "an": {
+    "urgent": 16,
+    "invalid": 4,
+    "updated": 2,
+    "empty": 2,
+    "active": 2,
+    "unused": 2,
+    "infinite": 2,
+    "unexpected": 2,
+    "unhandled": 2,
+    "unauthorized": 4,
+    "incomplete": 2,
+    "affiliate": 2,
+    "insufficient": 2,
+    "unknown": 2
+  },
+  "urgent": {
+    "query": 16
+  },
+  "query": {
+    "the": 5,
+    "can": 3,
+    "is": 2,
+    "i": 2,
+    "images": 1,
+    "does": 1,
+    "what": 2
+  },
+  "tracking": {
+    "link": 2,
+    "status": 2,
+    "states": 2
+  },
+  "link": {
+    "provided": 2,
+    "is": 2,
+    "inside": 2,
+    "let": 1,
+    "in": 2,
+    "i": 1
+  },
+  "provided": {
+    "in": 2
+  },
+  "confirmation": {
+    "email": 4
+  },
+  "email": {
+    "leads": 2,
+    "keeps": 2,
+    "but": 2,
+    "says": 2,
+    "i": 2,
+    "address": 2,
+    "is": 2
+  },
+  "leads": {
+    "to": 2
+  },
+  "invalid": {
+    "carrier": 2,
+    "credentials": 2
+  },
+  "carrier": {
+    "page": 2,
+    "marked": 2
+  },
+  "page": {
+    "please": 1,
+    "does": 2,
+    "not": 2
+  },
+  "good": {
+    "day": 9
+  },
+  "day": {
+    "i": 3,
+    "my": 3,
+    "looking": 1,
+    "can": 1,
+    "the": 2
+  },
+  "updated": {
+    "invoice": 2
+  },
+  "invoice": {
+    "with": 2,
+    "and": 2,
+    "number": 2,
+    "before": 2
+  },
+  "with": {
+    "my": 4,
+    "privacy": 2,
+    "one": 2,
+    "a": 4,
+    "google": 2,
+    "broken": 2,
+    "face": 2,
+    "soc2": 2,
+    "an": 2,
+    "pixel": 2,
+    "the": 4
+  },
+  "company": {
+    "vat": 2,
+    "and": 2,
+    "accounting": 2,
+    "corporate": 2,
+    "requires": 2
+  },
+  "vat": {
+    "number": 2
+  },
+  "number": {
+    "added": 2,
+    "of": 2,
+    "and": 2,
+    "ord-7729": 2,
+    "kindly": 2,
+    "or": 2,
+    "inv-9841": 2
+  },
+  "added": {
+    "to": 2
+  },
+  "header": {
+    "kindly": 1
+  },
+  "kindly": {
+    "get": 26,
+    "issue": 2,
+    "refund": 2
+  },
+  "get": {
+    "back": 26,
+    "the": 2,
+    "a": 2
+  },
+  "back": {
+    "to": 26,
+    "from": 11,
+    "guarantee": 2,
+    "porch": 2
+  },
+  "me": {
+    "as": 26,
+    "the": 2,
+    "out": 15,
+    "reset": 2,
+    "know": 15,
+    "up": 2
+  },
+  "as": {
+    "soon": 26,
+    "possible": 26,
+    "handed": 2,
+    "delivered": 2,
+    "promised": 2,
+    "spanish": 2
+  },
+  "soon": {
+    "as": 26
+  },
+  "export": {
+    "to": 2,
+    "all": 2
+  },
+  "csv": {
+    "feature": 2
+  },
+  "feature": {
+    "is": 2,
+    "and": 2,
+    "developments": 2,
+    "differences": 2
+  },
+  "broken": {
+    "and": 2,
+    "glass": 2
+  },
+  "generates": {
+    "an": 2
+  },
+  "empty": {
+    "0-byte": 2
+  },
+  "0-byte": {
+    "file": 2
+  },
+  "file": {
+    "every": 2,
+    "my": 2
+  },
+  "every": {
+    "time": 4,
+    "two": 2
+  },
+  "time": {
+    "kindly": 1,
+    "and": 23,
+    "i": 2,
+    "slot": 2
+  },
+  "whenever": {
+    "i": 6
+  },
+  "import": {
+    "large": 2
+  },
+  "large": {
+    "data": 2
+  },
+  "data": {
+    "files": 2,
+    "in": 2,
+    "has": 2,
+    "if": 2,
+    "retention": 2,
+    "security": 2,
+    "sync": 2
+  },
+  "files": {
+    "the": 2
+  },
+  "application": {
+    "runs": 2,
+    "freezes": 2,
+    "throws": 2
+  },
+  "runs": {
+    "out": 2
+  },
+  "out": {
+    "of": 6,
+    "could": 1,
+    "customs": 1,
+    "can": 1,
+    "where": 1,
+    "there": 1,
+    "automatically": 2,
+    "when": 2,
+    "i": 5,
+    "does": 1,
+    "the": 1,
+    "why": 1,
+    "how": 1
+  },
+  "of": {
+    "memory": 2,
+    "your": 4,
+    "service": 4,
+    "my": 2,
+    "three": 2,
+    "team": 2,
+    "receiving": 2,
+    "the": 2,
+    "home": 2,
+    "49": 2,
+    "our": 2,
+    "town": 2
+  },
+  "memory": {
+    "and": 2
+  },
+  "transaction": {
+    "kindly": 1,
+    "got": 2
+  },
+  "can": {
+    "i": 24,
+    "you": 12,
+    "evaluate": 2,
+    "click": 2,
+    "your": 2,
+    "support": 2,
+    "regain": 2,
+    "multiple": 2,
+    "we": 4,
+    "wire": 2
+  },
+  "switch": {
+    "from": 2
+  },
+  "from": {
+    "monthly": 2,
+    "you": 11,
+    "the": 6,
+    "active": 2,
+    "your": 2,
+    "15": 2,
+    "an": 2
+  },
+  "monthly": {
+    "billing": 2,
+    "subscription": 2
+  },
+  "billing": {
+    "to": 4,
+    "page": 2,
+    "issue": 2,
+    "history": 2
+  },
+  "annual": {
+    "billing": 2,
+    "payment": 2,
+    "subscription": 4
+  },
+  "discounted": {
+    "rate": 2
+  },
+  "rate": {
+    "i": 1
+  },
+  "appreciate": {
+    "your": 23
+  },
+  "cannot": {
+    "log": 2,
+    "receive": 2,
+    "connect": 2,
+    "be": 2
+  },
+  "log": {
+    "in": 2
+  },
+  "it": {
+    "says": 2,
+    "for": 2,
+    "kindly": 2,
+    "before": 2,
+    "at": 2,
+    "has": 2,
+    "gives": 2,
+    "please": 1,
+    "thanks": 1,
+    "uncovered": 2
+  },
+  "says": {
+    "user": 2,
+    "token": 2,
+    "payment": 2
+  },
+  "user": {
+    "does": 2,
+    "message": 2,
+    "conferences": 2,
+    "please": 1
+  },
+  "does": {
+    "not": 6,
+    "your": 4,
+    "the": 2
+  },
+  "not": {
+    "exist": 2,
+    "received": 2,
+    "play": 2,
+    "being": 2,
+    "arriving": 4,
+    "launch": 2,
+    "activated": 2,
+    "authorize": 2,
+    "accept": 2,
+    "recognize": 2,
+    "found": 2
+  },
+  "exist": {
+    "even": 2
+  },
+  "even": {
+    "though": 6,
+    "after": 2
+  },
+  "though": {
+    "i": 4,
+    "my": 2
+  },
+  "active": {
+    "subscription": 2,
+    "sessions": 2
+  },
+  "requested": {
+    "a": 2
+  },
+  "five": {
+    "days": 4
+  },
+  "days": {
+    "ago": 4,
+    "without": 2,
+    "late": 2
+  },
+  "ago": {
+    "and": 2,
+    "thanks": 1,
+    "but": 2
+  },
+  "received": {
+    "the": 4,
+    "on": 2,
+    "anything": 2,
+    "it": 2,
+    "a": 2,
+    "order": 2
+  },
+  "funds": {
+    "in": 2,
+    "error": 2
+  },
+  "account": {
+    "looking": 1,
+    "password": 2,
+    "appears": 2,
+    "has": 2,
+    "and": 2,
+    "kindly": 1,
+    "to": 2,
+    "suspended": 2,
+    "for": 2,
+    "was": 2,
+    "because": 2,
+    "still": 2
+  },
+  "looking": {
+    "forward": 11
+  },
+  "forward": {
+    "to": 11
+  },
+  "hearing": {
+    "back": 11
+  },
+  "dear": {
+    "support": 14
+  },
+  "staff": {
+    "the": 4,
+    "my": 2,
+    "i": 2,
+    "an": 1,
+    "can": 2,
+    "database": 1,
+    "what": 1,
+    "do": 1
+  },
+  "video": {
+    "player": 2
+  },
+  "player": {
+    "in": 2
+  },
+  "portal": {
+    "does": 2
+  },
+  "play": {
+    "audio": 2
+  },
+  "audio": {
+    "on": 2
+  },
+  "google": {
+    "chrome": 2,
+    "sso": 2
+  },
+  "chrome": {
+    "and": 2
+  },
+  "firefox": {
+    "browsers": 2
+  },
+  "browsers": {
+    "thanks": 1
+  },
+  "how": {
+    "do": 8,
+    "can": 8,
+    "frequently": 2,
+    "to": 15,
+    "healthcare": 2
+  },
+  "claim": {
+    "a": 2
+  },
+  "full": {
+    "refund": 2
+  },
+  "unused": {
+    "subscription": 2
+  },
+  "subscription": {
+    "plan": 2,
+    "immediately": 2,
+    "i": 2,
+    "fee": 2,
+    "this": 2,
+    "payment": 2
+  },
+  "plan": {
+    "within": 2,
+    "kindly": 1
+  },
+  "within": {
+    "the": 2
+  },
+  "30-day": {
+    "money": 2
+  },
+  "money": {
+    "back": 2,
+    "three": 2,
+    "thanks": 1
+  },
+  "teammate": {
+    "left": 2
+  },
+  "left": {
+    "the": 2,
+    "a": 2,
+    "it": 2
+  },
+  "we": {
+    "need": 2,
+    "request": 2,
+    "contact": 2,
+    "can": 2
+  },
+  "reset": {
+    "the": 2,
+    "link": 2,
+    "email": 2,
+    "my": 2
+  },
+  "admin": {
+    "credentials": 2
+  },
+  "credentials": {
+    "urgently": 2,
+    "error": 2
+  },
+  "could": {
+    "you": 2
+  },
+  "provide": {
+    "a": 2,
+    "the": 2,
+    "api": 2
+  },
+  "copy": {
+    "of": 2
+  },
+  "vendor": {
+    "security": 2
+  },
+  "security": {
+    "assessment": 2,
+    "questions": 2,
+    "toggle": 2,
+    "standards": 2,
+    "token": 2
+  },
+  "assessment": {
+    "and": 2
+  },
+  "soc2": {
+    "compliance": 2,
+    "iso": 2
+  },
+  "compliance": {
+    "report": 2,
+    "with": 2
+  },
+  "real-time": {
+    "notifications": 2,
+    "i": 1
+  },
+  "notifications": {
+    "are": 2
+  },
+  "are": {
+    "not": 2,
+    "your": 2,
+    "there": 2,
+    "up": 2,
+    "unresponsive": 2,
+    "spoiled": 2,
+    "the": 2
+  },
+  "being": {
+    "received": 2
+  },
+  "android": {
+    "device": 2
+  },
+  "device": {
+    "despite": 2
+  },
+  "despite": {
+    "all": 2
+  },
+  "all": {
+    "permissions": 2,
+    "day": 2,
+    "my": 6,
+    "future": 2
+  },
+  "permissions": {
+    "enabled": 2
+  },
+  "enabled": {
+    "kindly": 1
+  },
+  "forgot": {
+    "my": 2,
+    "both": 2
+  },
+  "password": {
+    "and": 2,
+    "reset": 4,
+    "is": 2
+  },
+  "arriving": {
+    "in": 2,
+    "to": 2
+  },
+  "inbox": {
+    "thanks": 1
+  },
+  "lost": {
+    "my": 2
+  },
+  "phone": {
+    "and": 4,
+    "number": 4,
+    "but": 2,
+    "kindly": 1
+  },
+  "receive": {
+    "the": 2
+  },
+  "2fa": {
+    "two-factor": 2
+  },
+  "two-factor": {
+    "authentication": 2
+  },
+  "authentication": {
+    "otp": 2,
+    "codes": 2
+  },
+  "otp": {
+    "code": 2,
+    "is": 2
+  },
+  "code": {
+    "to": 2,
+    "err_conn_reset": 2,
+    "that": 2,
+    "during": 2
+  },
+  "sign": {
+    "in": 2,
+    "up": 2
+  },
+  "hi": {
+    "there": 20
+  },
+  "there": {
+    "can": 2,
+    "search": 1,
+    "the": 3,
+    "a": 2,
+    "i": 4,
+    "do": 2,
+    "tracking": 1,
+    "an": 2,
+    "are": 1,
+    "any": 2,
+    "is": 2,
+    "my": 3,
+    "how": 1,
+    "kindly": 1,
+    "getting": 1
+  },
+  "send": {
+    "me": 2
+  },
+  "tax": {
+    "receipt": 2
+  },
+  "receipt": {
+    "for": 2
+  },
+  "last": {
+    "annual": 2,
+    "week": 2,
+    "update": 2
+  },
+  "accounting": {
+    "kindly": 1
+  },
+  "appears": {
+    "to": 2
+  },
+  "suspended": {
+    "for": 2,
+    "when": 2
+  },
+  "terms": {
+    "of": 4
+  },
+  "service": {
+    "review": 2,
+    "be": 2,
+    "documentation": 2,
+    "was": 2,
+    "due": 2,
+    "please": 2
+  },
+  "review": {
+    "please": 2
+  },
+  "reactivate": {
+    "my": 2
+  },
+  "profile": {
+    "kindly": 1,
+    "documents": 2,
+    "let": 1
+  },
+  "courier": {
+    "driver": 2,
+    "sorting": 2,
+    "handling": 2
+  },
+  "driver": {
+    "left": 4,
+    "to": 2
+  },
+  "notice": {
+    "stating": 2
+  },
+  "stating": {
+    "delivery": 2
+  },
+  "delivery": {
+    "failed": 2,
+    "carrier": 2,
+    "driver": 2,
+    "date": 4,
+    "i": 1,
+    "shipping": 2,
+    "photo": 2,
+    "is": 2,
+    "time": 2,
+    "delayed": 2,
+    "let": 1
+  },
+  "failed": {
+    "because": 2,
+    "at": 2
+  },
+  "nobody": {
+    "was": 2,
+    "received": 2
+  },
+  "home": {
+    "but": 2,
+    "delivery": 2
+  },
+  "here": {
+    "all": 2
+  },
+  "help": {
+    "me": 15
+  },
+  "report": {
+    "thanks": 1,
+    "download": 2
+  },
+  "search": {
+    "functionality": 2
+  },
+  "functionality": {
+    "is": 2
+  },
+  "completely": {
+    "unresponsive": 2,
+    "locked": 2,
+    "damaged": 2,
+    "blank": 2
+  },
+  "unresponsive": {
+    "and": 4
+  },
+  "yields": {
+    "zero": 2
+  },
+  "zero": {
+    "results": 2
+  },
+  "results": {
+    "for": 2
+  },
+  "any": {
+    "keyword": 2,
+    "movement": 2,
+    "upcoming": 2,
+    "notification": 2,
+    "case": 2
+  },
+  "keyword": {
+    "i": 1
+  },
+  "has": {
+    "been": 6,
+    "expired": 4,
+    "placed": 2,
+    "vanished": 2,
+    "stopped": 2
+  },
+  "been": {
+    "locked": 2,
+    "stuck": 2,
+    "over": 2
+  },
+  "locked": {
+    "after": 2,
+    "out": 2
+  },
+  "after": {
+    "three": 2,
+    "restarting": 2,
+    "the": 2,
+    "a": 2
+  },
+  "three": {
+    "incorrect": 2,
+    "times": 2,
+    "items": 2,
+    "days": 2
+  },
+  "incorrect": {
+    "login": 2
+  },
+  "login": {
+    "attempts": 2,
+    "with": 4,
+    "screen": 2,
+    "alert": 2,
+    "username": 2
+  },
+  "attempts": {
+    "how": 2
+  },
+  "unlock": {
+    "it": 2
+  },
+  "marked": {
+    "package": 2,
+    "as": 2
+  },
+  "package": {
+    "as": 2,
+    "only": 2,
+    "was": 4,
+    "is": 2,
+    "arrived": 2,
+    "i": 2
+  },
+  "handed": {
+    "to": 2
+  },
+  "resident": {
+    "but": 2
+  },
+  "anything": {
+    "at": 2
+  },
+  "at": {
+    "my": 4,
+    "the": 4,
+    "checkout": 2
+  },
+  "house": {
+    "looking": 1
+  },
+  "found": {
+    "a": 2,
+    "error": 2
+  },
+  "major": {
+    "bug": 2
+  },
+  "bug": {
+    "where": 2
+  },
+  "where": {
+    "clicking": 2,
+    "can": 6,
+    "is": 2
+  },
+  "clicking": {
+    "submit": 2
+  },
+  "submit": {
+    "forms": 2
+  },
+  "forms": {
+    "causes": 2
+  },
+  "causes": {
+    "an": 2
+  },
+  "infinite": {
+    "loading": 2
+  },
+  "loading": {
+    "spinner": 2,
+    "custom": 2,
+    "client": 2
+  },
+  "spinner": {
+    "looking": 1
+  },
+  "free": {
+    "trial": 4
+  },
+  "trial": {
+    "period": 4
+  },
+  "period": {
+    "available": 2,
+    "expires": 2
+  },
+  "available": {
+    "so": 2,
+    "for": 2
+  },
+  "our": {
+    "team": 4,
+    "private": 2,
+    "workflow": 2,
+    "corporate": 2
+  },
+  "team": {
+    "can": 4,
+    "members": 2,
+    "i": 4,
+    "what": 2,
+    "how": 2,
+    "account": 2,
+    "the": 1,
+    "my": 1
+  },
+  "evaluate": {
+    "the": 2
+  },
+  "tool": {
+    "before": 2
+  },
+  "before": {
+    "buying": 2,
+    "i": 2,
+    "friday": 2,
+    "the": 2,
+    "we": 2
+  },
+  "buying": {
+    "thanks": 1
+  },
+  "keeps": {
+    "landing": 2,
+    "crashing": 2,
+    "popping": 2,
+    "timing": 2
+  },
+  "landing": {
+    "in": 2
+  },
+  "spam": {
+    "and": 2
+  },
+  "inside": {
+    "expires": 2,
+    "the": 2,
+    "were": 2
+  },
+  "expires": {
+    "before": 2,
+    "let": 1
+  },
+  "click": {
+    "it": 2,
+    "the": 2
+  },
+  "delete": {
+    "my": 2
+  },
+  "erase": {
+    "all": 2
+  },
+  "personal": {
+    "data": 2
+  },
+  "privacy": {
+    "regulations": 2,
+    "policy": 2
+  },
+  "schedule": {
+    "a": 4
+  },
+  "product": {
+    "demonstration": 2,
+    "updates": 2
+  },
+  "demonstration": {
+    "with": 2
+  },
+  "one": {
+    "of": 2
+  },
+  "sales": {
+    "representatives": 2
+  },
+  "representatives": {
+    "kindly": 1
+  },
+  "update": {
+    "my": 4,
+    "broke": 2,
+    "let": 1
+  },
+  "method": {
+    "on": 2
+  },
+  "current": {
+    "visa": 2
+  },
+  "visa": {
+    "card": 2
+  },
+  "expedited": {
+    "express": 2
+  },
+  "express": {
+    "shipping": 2
+  },
+  "shipping": {
+    "for": 2,
+    "address": 2,
+    "return": 2,
+    "let": 1
+  },
+  "order": {
+    "because": 2,
+    "is": 2,
+    "number": 2,
+    "49201": 2,
+    "arrived": 2,
+    "looking": 1
+  },
+  "friday": {
+    "please": 1
+  },
+  "credit": {
+    "card": 4
+  },
+  "declined": {
+    "multiple": 2,
+    "and": 2
+  },
+  "multiple": {
+    "times": 2,
+    "users": 2
+  },
+  "times": {
+    "during": 2,
+    "while": 2
+  },
+  "renewal": {
+    "can": 2
+  },
+  "retry": {
+    "the": 2
+  },
+  "customs": {
+    "clearance": 2
+  },
+  "clearance": {
+    "has": 2
+  },
+  "placed": {
+    "a": 2
+  },
+  "hold": {
+    "on": 2,
+    "due": 2,
+    "my": 2
+  },
+  "international": {
+    "shipment": 2
+  },
+  "shipment": {
+    "what": 2,
+    "was": 2,
+    "is": 2,
+    "at": 2
+  },
+  "paperwork": {
+    "is": 2
+  },
+  "required": {
+    "thanks": 1
+  },
+  "desktop": {
+    "application": 2
+  },
+  "freezes": {
+    "on": 2
+  },
+  "startup": {
+    "and": 2
+  },
+  "will": {
+    "not": 2,
+    "be": 2
+  },
+  "launch": {
+    "even": 2
+  },
+  "restarting": {
+    "my": 2
+  },
+  "pc": {
+    "thanks": 1
+  },
+  "frequently": {
+    "do": 2
+  },
+  "release": {
+    "product": 2,
+    "notes": 2
+  },
+  "updates": {
+    "and": 2
+  },
+  "view": {
+    "the": 2,
+    "my": 2
+  },
+  "public": {
+    "release": 2
+  },
+  "deployed": {
+    "on-premise": 2
+  },
+  "on-premise": {
+    "in": 2
+  },
+  "private": {
+    "cloud": 2
+  },
+  "cloud": {
+    "infrastructure": 2
+  },
+  "cancel": {
+    "my": 2
+  },
+  "recurring": {
+    "subscription": 2
+  },
+  "immediately": {
+    "and": 2,
+    "please": 1
+  },
+  "stop": {
+    "all": 2
+  },
+  "future": {
+    "charges": 2,
+    "kindly": 1
+  },
+  "charges": {
+    "please": 1
+  },
+  "status": {
+    "has": 2
+  },
+  "stuck": {
+    "on": 2
+  },
+  "transit": {
+    "for": 2
+  },
+  "over": {
+    "five": 2,
+    "a": 2
+  },
+  "without": {
+    "any": 4
+  },
+  "movement": {
+    "thanks": 1
+  },
+  "system": {
+    "deducted": 2,
+    "logs": 2
+  },
+  "deducted": {
+    "money": 2,
+    "anyway": 2
+  },
+  "while": {
+    "trying": 2,
+    "saving": 2
+  },
+  "trying": {
+    "to": 2
+  },
+  "renew": {
+    "my": 2
+  },
+  "part": {
+    "of": 2
+  },
+  "missing": {
+    "from": 2,
+    "please": 1
+  },
+  "only": {
+    "two": 2
+  },
+  "items": {
+    "were": 2,
+    "are": 2
+  },
+  "were": {
+    "delivered": 2,
+    "missing": 2
+  },
+  "latest": {
+    "software": 2
+  },
+  "software": {
+    "update": 2,
+    "support": 2,
+    "development": 2,
+    "please": 1
+  },
+  "broke": {
+    "the": 2
+  },
+  "sync": {
+    "feature": 2,
+    "has": 2
+  },
+  "now": {
+    "all": 2,
+    "i": 2
+  },
+  "offline": {
+    "data": 2
+  },
+  "vanished": {
+    "please": 1
+  },
+  "am": {
+    "getting": 4,
+    "100": 2,
+    "completely": 2,
+    "unable": 2,
+    "seeing": 2
+  },
+  "getting": {
+    "a": 6,
+    "an": 2
+  },
+  "500": {
+    "internal": 2
+  },
+  "internal": {
+    "server": 2
+  },
+  "server": {
+    "error": 2
+  },
+  "error": {
+    "whenever": 4,
+    "code": 2,
+    "even": 4,
+    "when": 4,
+    "on": 2,
+    "i": 1,
+    "keeps": 2
+  },
+  "try": {
+    "to": 2
+  },
+  "upload": {
+    "my": 2
+  },
+  "unexpected": {
+    "api": 2
+  },
+  "api": {
+    "error": 2,
+    "documentation": 2
+  },
+  "err_conn_reset": {
+    "appeared": 2
+  },
+  "appeared": {
+    "while": 2
+  },
+  "saving": {
+    "my": 2
+  },
+  "project": {
+    "configuration": 2,
+    "report": 2
+  },
+  "mobile": {
+    "app": 2,
+    "safari": 2,
+    "number": 2
+  },
+  "crashing": {
+    "every": 2
+  },
+  "tap": {
+    "on": 2
+  },
+  "settings": {
+    "tab": 2
+  },
+  "tab": {
+    "on": 2
+  },
+  "ios": {
+    "18": 2,
+    "kindly": 1
+  },
+  "questions": {
+    "i": 2
+  },
+  "no": {
+    "longer": 2
+  },
+  "longer": {
+    "remember": 2
+  },
+  "remember": {
+    "the": 2
+  },
+  "answers": {
+    "i": 2
+  },
+  "set": {
+    "years": 2
+  },
+  "years": {
+    "ago": 2
+  },
+  "100": {
+    "percent": 2
+  },
+  "percent": {
+    "sure": 2
+  },
+  "sure": {
+    "my": 2
+  },
+  "correct": {
+    "please": 1
+  },
+  "print": {
+    "preview": 2
+  },
+  "preview": {
+    "dialog": 2
+  },
+  "dialog": {
+    "throws": 2
+  },
+  "throws": {
+    "an": 2,
+    "a": 2
+  },
+  "unhandled": {
+    "exception": 2
+  },
+  "exception": {
+    "and": 2
+  },
+  "terminates": {
+    "the": 2
+  },
+  "process": {
+    "kindly": 1,
+    "a": 2
+  },
+  "manually": {
+    "verify": 2
+  },
+  "verify": {
+    "my": 2
+  },
+  "identity": {
+    "with": 2
+  },
+  "government": {
+    "id": 2
+  },
+  "id": {
+    "so": 2,
+    "on": 2
+  },
+  "regain": {
+    "access": 2
+  },
+  "access": {
+    "to": 2,
+    "from": 2
+  },
+  "operating": {
+    "business": 2
+  },
+  "business": {
+    "hours": 2,
+    "plan": 2
+  },
+  "hours": {
+    "and": 2
+  },
+  "weekend": {
+    "availability": 2
+  },
+  "read": {
+    "your": 2
+  },
+  "comprehensive": {
+    "privacy": 2
+  },
+  "documentation": {
+    "looking": 1,
+    "and": 2
+  },
+  "maximum": {
+    "number": 2
+  },
+  "members": {
+    "supported": 2
+  },
+  "supported": {
+    "on": 2
+  },
+  "offer": {
+    "training": 2,
+    "special": 2
+  },
+  "training": {
+    "sessions": 2
+  },
+  "sessions": {
+    "or": 2,
+    "and": 2
+  },
+  "or": {
+    "onboarding": 2,
+    "at": 2,
+    "integrations": 2,
+    "referral": 2,
+    "user": 2,
+    "direct": 2,
+    "hacked": 2,
+    "pricing": 2
+  },
+  "webinars": {
+    "for": 2,
+    "or": 2
+  },
+  "new": {
+    "corporate": 2
+  },
+  "corporate": {
+    "teams": 2,
+    "headquarters": 2,
+    "vpn": 2
+  },
+  "teams": {
+    "kindly": 1
+  },
+  "hello": {
+    "support": 10,
+    "team": 2
+  },
+  "changed": {
+    "my": 2
+  },
+  "receiving": {
+    "sms": 2
+  },
+  "sms": {
+    "authentication": 2,
+    "with": 2
+  },
+  "codes": {
+    "kindly": 1
+  },
+  "delivered": {
+    "yesterday": 2,
+    "please": 1,
+    "to": 2
+  },
+  "never": {
+    "received": 2
+  },
+  "front": {
+    "door": 2
+  },
+  "if": {
+    "i": 2
+  },
+  "decide": {
+    "to": 2
+  },
+  "discontinue": {
+    "using": 2
+  },
+  "using": {
+    "the": 2
+  },
+  "platform": {
+    "in": 2,
+    "comply": 2
+  },
+  "instruct": {
+    "the": 2
+  },
+  "leave": {
+    "the": 2
+  },
+  "parcel": {
+    "with": 2,
+    "directly": 2,
+    "i": 1
+  },
+  "neighbor": {
+    "or": 2
+  },
+  "dashboard": {
+    "widgets": 2,
+    "templates": 2,
+    "is": 2
+  },
+  "widgets": {
+    "show": 2
+  },
+  "show": {
+    "nan": 2
+  },
+  "nan": {
+    "values": 2
+  },
+  "values": {
+    "instead": 2
+  },
+  "instead": {
+    "of": 4
+  },
+  "actual": {
+    "statistics": 2
+  },
+  "statistics": {
+    "after": 2
+  },
+  "maintenance": {
+    "please": 1
+  },
+  "expected": {
+    "delivery": 2
+  },
+  "date": {
+    "for": 2,
+    "i": 2
+  },
+  "ord-7729": {
+    "it": 2
+  },
+  "unable": {
+    "to": 2
+  },
+  "sso": {
+    "single": 2
+  },
+  "sign-on": {
+    "it": 2
+  },
+  "gives": {
+    "an": 2
+  },
+  "unauthorized": {
+    "user": 2,
+    "charge": 2
+  },
+  "message": {
+    "please": 1
+  },
+  "week": {
+    "please": 1,
+    "but": 2
+  },
+  "users": {
+    "collaborate": 2
+  },
+  "collaborate": {
+    "on": 2
+  },
+  "workspace": {
+    "simultaneously": 2
+  },
+  "simultaneously": {
+    "in": 2
+  },
+  "regarding": {
+    "data": 2
+  },
+  "retention": {
+    "after": 2
+  },
+  "let": {
+    "me": 15
+  },
+  "know": {
+    "how": 15
+  },
+  "resolve": {
+    "this": 15
+  },
+  "request": {
+    "custom": 2
+  },
+  "custom": {
+    "feature": 2,
+    "dashboard": 2
+  },
+  "developments": {
+    "or": 2
+  },
+  "integrations": {
+    "tailored": 2
+  },
+  "tailored": {
+    "to": 2
+  },
+  "issue": {
+    "a": 2,
+    "on": 2
+  },
+  "49201": {
+    "since": 2
+  },
+  "since": {
+    "the": 4
+  },
+  "activated": {
+    "as": 2
+  },
+  "headquarters": {
+    "located": 2,
+    "looking": 1
+  },
+  "located": {
+    "and": 2
+  },
+  "contact": {
+    "headquarters": 2,
+    "info": 2,
+    "details": 2
+  },
+  "returned": {
+    "to": 2
+  },
+  "sender": {
+    "by": 2
+  },
+  "by": {
+    "the": 2,
+    "phone": 2,
+    "20": 2
+  },
+  "postal": {
+    "service": 2
+  },
+  "due": {
+    "to": 6
+  },
+  "incomplete": {
+    "address": 2
+  },
+  "address": {
+    "thanks": 1,
+    "discrepancy": 2,
+    "before": 2,
+    "according": 2,
+    "linked": 2
+  },
+  "network": {
+    "timeout": 2
+  },
+  "timeout": {
+    "error": 4
+  },
+  "when": {
+    "connecting": 2,
+    "loading": 4,
+    "my": 2,
+    "switching": 2,
+    "registering": 2,
+    "attempting": 2,
+    "i": 2
+  },
+  "connecting": {
+    "through": 2
+  },
+  "through": {
+    "our": 2,
+    "paypal": 2
+  },
+  "vpn": {
+    "proxy": 2
+  },
+  "proxy": {
+    "i": 1
+  },
+  "states": {
+    "shipment": 2
+  },
+  "discrepancy": {
+    "how": 2
+  },
+  "confirm": {
+    "my": 2
+  },
+  "apartment": {
+    "number": 2
+  },
+  "pick": {
+    "up": 2
+  },
+  "up": {
+    "my": 2,
+    "to": 2,
+    "for": 2,
+    "on": 2,
+    "by": 2
+  },
+  "directly": {
+    "from": 2
+  },
+  "local": {
+    "courier": 4
+  },
+  "sorting": {
+    "facility": 2
+  },
+  "facility": {
+    "instead": 2
+  },
+  "configuration": {
+    "looking": 1
+  },
+  "dispute": {
+    "a": 2
+  },
+  "charge": {
+    "of": 2,
+    "on": 2
+  },
+  "49": {
+    "dollars": 2
+  },
+  "dollars": {
+    "on": 2,
+    "to": 2,
+    "without": 2,
+    "due": 2
+  },
+  "banking": {
+    "statement": 2
+  },
+  "statement": {
+    "that": 2,
+    "from": 2
+  },
+  "that": {
+    "i": 4,
+    "was": 2
+  },
+  "did": {
+    "not": 2,
+    "my": 2
+  },
+  "authorize": {
+    "please": 1
+  },
+  "affiliate": {
+    "or": 2
+  },
+  "referral": {
+    "partner": 2
+  },
+  "partner": {
+    "program": 2
+  },
+  "program": {
+    "available": 2,
+    "for": 2
+  },
+  "agency": {
+    "clients": 2
+  },
+  "want": {
+    "to": 6
+  },
+  "apply": {
+    "a": 2
+  },
+  "discount": {
+    "coupon": 2
+  },
+  "coupon": {
+    "code": 2
+  },
+  "sent": {
+    "to": 2
+  },
+  "arrived": {
+    "completely": 2,
+    "soaking": 2
+  },
+  "damaged": {
+    "with": 2
+  },
+  "glass": {
+    "inside": 2
+  },
+  "box": {
+    "i": 2,
+    "was": 2
+  },
+  "revoke": {
+    "access": 2
+  },
+  "devices": {
+    "that": 2
+  },
+  "enable": {
+    "biometric": 2
+  },
+  "biometric": {
+    "login": 2
+  },
+  "face": {
+    "id": 2
+  },
+  "toggle": {
+    "is": 2
+  },
+  "grayed": {
+    "out": 2
+  },
+  "comply": {
+    "with": 2
+  },
+  "iso": {
+    "27001": 2
+  },
+  "27001": {
+    "and": 2
+  },
+  "hipaa": {
+    "data": 2
+  },
+  "upcoming": {
+    "webinars": 2,
+    "releases": 2,
+    "parcel": 2
+  },
+  "conferences": {
+    "scheduled": 2
+  },
+  "scheduled": {
+    "for": 2,
+    "delivery": 2
+  },
+  "this": {
+    "quarter": 2,
+    "month": 2,
+    "morning": 2,
+    "looking": 1
+  },
+  "quarter": {
+    "please": 1
+  },
+  "script": {
+    "error": 2
+  },
+  "line": {
+    "42": 2
+  },
+  "42": {
+    "when": 2
+  },
+  "outer": {
+    "box": 2
+  },
+  "opened": {
+    "and": 2
+  },
+  "crushed": {
+    "and": 2
+  },
+  "several": {
+    "valuable": 2
+  },
+  "valuable": {
+    "components": 2
+  },
+  "components": {
+    "inside": 2
+  },
+  "checkout": {
+    "with": 2,
+    "screen": 2,
+    "please": 1
+  },
+  "insufficient": {
+    "funds": 2
+  },
+  "balance": {
+    "is": 2
+  },
+  "transfer": {
+    "ownership": 2
+  },
+  "ownership": {
+    "and": 2
+  },
+  "administrative": {
+    "rights": 2
+  },
+  "rights": {
+    "of": 2
+  },
+  "another": {
+    "user": 2
+  },
+  "connect": {
+    "my": 2
+  },
+  "third-party": {
+    "integration": 2
+  },
+  "integration": {
+    "via": 2
+  },
+  "via": {
+    "webhook": 2
+  },
+  "webhook": {
+    "because": 2
+  },
+  "ssl": {
+    "handshake": 2
+  },
+  "handshake": {
+    "fails": 2
+  },
+  "tried": {
+    "paying": 2
+  },
+  "paying": {
+    "through": 2
+  },
+  "paypal": {
+    "but": 2
+  },
+  "got": {
+    "declined": 2,
+    "red": 2
+  },
+  "amount": {
+    "was": 2
+  },
+  "direct": {
+    "contact": 2
+  },
+  "info": {
+    "for": 2
+  },
+  "handling": {
+    "my": 2
+  },
+  "noticed": {
+    "an": 2
+  },
+  "reverse": {
+    "it": 2
+  },
+  "crashes": {
+    "kindly": 1
+  },
+  "seeing": {
+    "a": 2
+  },
+  "404": {
+    "page": 2
+  },
+  "download": {
+    "link": 2,
+    "past": 2
+  },
+  "why": {
+    "does": 2,
+    "did": 2,
+    "was": 2
+  },
+  "screen": {
+    "say": 2,
+    "goes": 2,
+    "are": 2,
+    "let": 1
+  },
+  "say": {
+    "account": 2
+  },
+  "payments": {
+    "are": 2
+  },
+  "change": {
+    "my": 4,
+    "the": 2
+  },
+  "dispatched": {
+    "from": 2
+  },
+  "warehouse": {
+    "let": 1
+  },
+  "images": {
+    "uploaded": 2
+  },
+  "uploaded": {
+    "to": 2
+  },
+  "gallery": {
+    "appear": 2
+  },
+  "appear": {
+    "distorted": 2
+  },
+  "distorted": {
+    "and": 2
+  },
+  "corrupted": {
+    "with": 2
+  },
+  "pixel": {
+    "artifacts": 2
+  },
+  "artifacts": {
+    "let": 1
+  },
+  "infrastructure": {
+    "please": 1
+  },
+  "multi-language": {
+    "interfaces": 2
+  },
+  "interfaces": {
+    "such": 2
+  },
+  "such": {
+    "as": 2
+  },
+  "spanish": {
+    "french": 2
+  },
+  "french": {
+    "and": 2
+  },
+  "german": {
+    "thanks": 1
+  },
+  "fee": {
+    "increase": 2
+  },
+  "increase": {
+    "from": 2
+  },
+  "15": {
+    "dollars": 2
+  },
+  "25": {
+    "dollars": 2
+  },
+  "duplicate": {
+    "billing": 2
+  },
+  "inv-9841": {
+    "please": 2
+  },
+  "check": {
+    "thanks": 1
+  },
+  "case": {
+    "studies": 2
+  },
+  "studies": {
+    "showing": 2
+  },
+  "showing": {
+    "how": 2
+  },
+  "healthcare": {
+    "companies": 2
+  },
+  "companies": {
+    "utilize": 2
+  },
+  "utilize": {
+    "your": 2
+  },
+  "developer": {
+    "beta": 2
+  },
+  "beta": {
+    "testing": 2
+  },
+  "testing": {
+    "program": 2
+  },
+  "expired": {
+    "thanks": 1,
+    "error": 2,
+    "please": 2
+  },
+  "development": {
+    "kits": 2
+  },
+  "kits": {
+    "for": 2
+  },
+  "python": {
+    "and": 2
+  },
+  "node": {
+    "js": 2
+  },
+  "goes": {
+    "completely": 2
+  },
+  "blank": {
+    "white": 2
+  },
+  "white": {
+    "when": 2
+  },
+  "switching": {
+    "to": 2
+  },
+  "dark": {
+    "mode": 2
+  },
+  "mode": {
+    "in": 2
+  },
+  "logs": {
+    "me": 2
+  },
+  "automatically": {
+    "every": 2
+  },
+  "minutes": {
+    "with": 2
+  },
+  "session": {
+    "expired": 2,
+    "security": 2
+  },
+  "database": {
+    "connection": 2
+  },
+  "connection": {
+    "timeout": 2
+  },
+  "popping": {
+    "up": 2
+  },
+  "analytics": {
+    "screen": 2
+  },
+  "cancelled": {
+    "my": 2
+  },
+  "membership": {
+    "last": 2
+  },
+  "billed": {
+    "for": 2
+  },
+  "month": {
+    "kindly": 2
+  },
+  "fine": {
+    "i": 1
+  },
+  "anyway": {
+    "kindly": 1
+  },
+  "soaking": {
+    "wet": 2
+  },
+  "wet": {
+    "in": 2
+  },
+  "rain": {
+    "because": 2
+  },
+  "uncovered": {
+    "on": 2
+  },
+  "lawn": {
+    "please": 1
+  },
+  "website": {
+    "dashboard": 2
+  },
+  "extremely": {
+    "slow": 2
+  },
+  "slow": {
+    "and": 2
+  },
+  "timing": {
+    "out": 2
+  },
+  "client": {
+    "records": 2
+  },
+  "records": {
+    "please": 1
+  },
+  "recognize": {
+    "i": 1
+  },
+  "verification": {
+    "link": 2,
+    "sms": 2
+  },
+  "token": {
+    "has": 2,
+    "mismatch": 2
+  },
+  "resend": {
+    "a": 2
+  },
+  "fresh": {
+    "link": 2
+  },
+  "depot": {
+    "because": 2
+  },
+  "town": {
+    "on": 2
+  },
+  "buttons": {
+    "on": 2
+  },
+  "clicked": {
+    "on": 2
+  },
+  "wrong": {
+    "street": 2,
+    "item": 2
+  },
+  "street": {
+    "address": 2
+  },
+  "according": {
+    "to": 2
+  },
+  "photo": {
+    "proof": 2
+  },
+  "proof": {
+    "kindly": 1
+  },
+  "browser": {
+    "let": 1
+  },
+  "releases": {
+    "please": 1
+  },
+  "item": {
+    "in": 2
+  },
+  "ordered": {
+    "blue": 2,
+    "perishable": 2
+  },
+  "blue": {
+    "running": 2
+  },
+  "running": {
+    "shoes": 2
+  },
+  "shoes": {
+    "but": 2
+  },
+  "red": {
+    "boots": 2
+  },
+  "boots": {
+    "thanks": 1
+  },
+  "suspect": {
+    "my": 2
+  },
+  "compromised": {
+    "or": 2
+  },
+  "hacked": {
+    "because": 2
+  },
+  "alert": {
+    "from": 2
+  },
+  "unknown": {
+    "location": 2
+  },
+  "location": {
+    "looking": 1
+  },
+  "standards": {
+    "let": 1
+  },
+  "morning": {
+    "please": 2
+  },
+  "door": {
+    "kindly": 1
+  },
+  "initiate": {
+    "a": 2
+  },
+  "prepaid": {
+    "shipping": 2
+  },
+  "label": {
+    "for": 2
+  },
+  "both": {
+    "my": 2
+  },
+  "username": {
+    "and": 4
+  },
+  "used": {
+    "when": 2
+  },
+  "registering": {
+    "can": 2
+  },
+  "look": {
+    "me": 2
+  },
+  "documents": {
+    "kindly": 1
+  },
+  "guarantee": {
+    "i": 1
+  },
+  "availability": {
+    "please": 1
+  },
+  "one-time": {
+    "passcode": 2
+  },
+  "passcode": {
+    "otp": 2
+  },
+  "registered": {
+    "mobile": 2
+  },
+  "regulations": {
+    "let": 1
+  },
+  "special": {
+    "discounts": 2
+  },
+  "discounts": {
+    "or": 2
+  },
+  "pricing": {
+    "plans": 2
+  },
+  "plans": {
+    "for": 2,
+    "thanks": 1
+  },
+  "non-profit": {
+    "organizations": 2
+  },
+  "organizations": {
+    "and": 2
+  },
+  "perishable": {
+    "goods": 2
+  },
+  "goods": {
+    "and": 2
+  },
+  "already": {
+    "three": 2
+  },
+  "late": {
+    "so": 2
+  },
+  "spoiled": {
+    "thanks": 1
+  },
+  "specific": {
+    "delivery": 2
+  },
+  "slot": {
+    "for": 2
+  },
+  "urgently": {
+    "let": 1
+  },
+  "notification": {
+    "please": 1
+  },
+  "primary": {
+    "email": 2
+  },
+  "linked": {
+    "to": 2
+  },
+  "old": {
+    "email": 2
+  },
+  "js": {
+    "please": 1
+  },
+  "workflow": {
+    "i": 1
+  },
+  "overcharged": {
+    "by": 2
+  },
+  "20": {
+    "dollars": 2
+  },
+  "glitch": {
+    "with": 2
+  },
+  "promo": {
+    "code": 2
+  },
+  "promised": {
+    "let": 1
+  },
+  "complete": {
+    "billing": 2
+  },
+  "history": {
+    "and": 2
+  },
+  "past": {
+    "payment": 2
+  },
+  "receipts": {
+    "thanks": 1
+  },
+  "deactivated": {
+    "i": 1
+  },
+  "mismatch": {
+    "error": 2
+  },
+  "attempting": {
+    "to": 2
+  },
+  "authenticate": {
+    "on": 2
+  },
+  "stopped": {
+    "working": 2
+  },
+  "working": {
+    "between": 2
+  },
+  "between": {
+    "my": 2,
+    "your": 2
+  },
+  "delayed": {
+    "when": 2
+  },
+  "paid": {
+    "extra": 2
+  },
+  "extra": {
+    "fees": 2
+  },
+  "fees": {
+    "for": 2
+  },
+  "guaranteed": {
+    "next-day": 2
+  },
+  "next-day": {
+    "air": 2
+  },
+  "air": {
+    "shipping": 2
+  },
+  "clients": {
+    "let": 1
+  },
+  "details": {
+    "i": 1
+  },
+  "made": {
+    "a": 2
+  },
+  "pending": {
+    "please": 2
+  },
+  "fix": {
+    "this": 2
+  },
+  "18": {
+    "i": 1
+  },
+  "requires": {
+    "a": 2
+  },
+  "formal": {
+    "quote": 2
+  },
+  "quote": {
+    "and": 2
+  },
+  "proforma": {
+    "invoice": 2
+  },
+  "wire": {
+    "the": 2
+  },
+  "key": {
+    "feature": 2
+  },
+  "differences": {
+    "between": 2
+  },
+  "starter": {
+    "professional": 2
+  },
+  "professional": {
+    "and": 2
+  },
+  "enterprise": {
+    "plans": 2
+  },
+  "porch": {
+    "i": 1
+  },
+  "replacement": {
+    "i": 1
+  },
+  "students": {
+    "please": 1
+  },
+  "templates": {
+    "thanks": 1
+  },
+  "safari": {
+    "thanks": 1
+  },
+  "notes": {
+    "kindly": 1
+  },
+  "accessories": {
+    "thanks": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "dataset_size": 250,
+  "classes": [
+    "General Enquiry",
+    "Technical Issue",
+    "Billing",
+    "Account Access",
+    "Delivery"
+  ],
+  "cv_accuracy": 0.948,
+  "cv_precision": 0.9524,
+  "cv_recall": 0.948,
+  "cv_f1": 0.9472,
+  "tfidf_features_count": 1809,
+  "vocabulary_size": 904
+}

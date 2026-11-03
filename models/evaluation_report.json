@@ -1,0 +1,111 @@
+{
+  "typo_evaluation": {
+    "total_injected_typos": 37,
+    "correctly_fixed_typos": 32,
+    "typo_accuracy_percent": 86.49,
+    "false_positives": 5
+  },
+  "routing_evaluation": {
+    "total_test_queries": 8,
+    "successful_routes": 7,
+    "routing_accuracy_percent": 87.5
+  },
+  "query_compression": {
+    "avg_word_reduction_percent": 2.08,
+    "avg_char_reduction_percent": 0.85
+  },
+  "system_performance": {
+    "avg_latency_ms": 556.14
+  },
+  "classification_metrics": {
+    "Account Access": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 1.0
+    },
+    "Billing": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 2.0
+    },
+    "Delivery": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 2.0
+    },
+    "General Enquiry": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 1.0
+    },
+    "Technical Issue": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 2.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 8.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 8.0
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Account Access",
+      "Billing",
+      "Delivery",
+      "General Enquiry",
+      "Technical Issue"
+    ],
+    "matrix": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2
+      ]
+    ]
+  }
+}
