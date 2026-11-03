@@ -6,7 +6,7 @@
 [![Vercel](https://img.shields.io/badge/Deploy-Vercel-black?logo=vercel&logoColor=white)](https://vercel.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-> **Live Demo:** [https://your-project.vercel.app](https://vercel.com) *(Deploy yours in 1 click below)*
+> **Live Demo:** [https://customer-support-agent-darshil.vercel.app](https://vercel.com) *(Deploy yours in 1 click below)*
 
 An end-to-end, production-ready AI customer support intelligence pipeline that intercepts noisy, unstructured customer messages, repairs typos using Levenshtein distance and bigram language modeling, extracts essential critical clauses to cut LLM token costs, classifies tickets using Multinomial Naive Bayes, routes queries to the correct department (with low-confidence escalation to human review), and drafts empathetic replies using an LLM.
 
@@ -89,11 +89,9 @@ Evaluated across held-out test tickets and real-world typo datasets:
 This repository is pre-configured with `vercel.json` and `api/index.py` for **zero-config Vercel deployment**!
 
 ### Step 1: Push this Repository to GitHub
-1. Create a new repository on your GitHub account (e.g. `customer-support-agent`).
+1. Create a new repository on your GitHub account: [https://github.com/new](https://github.com/new) named `customer-support-agent`.
 2. Run in your terminal:
    ```bash
-   git branch -M main
-   git remote add origin https://github.com/<YOUR_USERNAME>/<YOUR_REPOSITORY_NAME>.git
    git push -u origin main
    ```
 
@@ -106,7 +104,7 @@ This repository is pre-configured with `vercel.json` and `api/index.py` for **ze
    - `GEMINI_API_KEY`: Your Google Gemini API key (if you want live LLM replies; otherwise, the intelligent built-in response engine handles it).
 6. Click **Deploy**!
 
-In ~60 seconds, your application is live at `https://your-project.vercel.app`! 🎉
+In ~60 seconds, your application is live at `https://customer-support-agent-darshil.vercel.app`! 🎉
 
 ---
 
@@ -114,7 +112,7 @@ In ~60 seconds, your application is live at `https://your-project.vercel.app`! �
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/<YOUR_USERNAME>/customer-support-agent.git
+git clone https://github.com/darshilpawar04-hub/customer-support-agent.git
 cd customer-support-agent
 
 # 2. Install dependencies
