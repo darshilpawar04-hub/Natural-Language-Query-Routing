@@ -1,25 +1,27 @@
-// Intelligent Customer Support Agent - Frontend Controller
+// TriageFlow Enterprise Client Controller
 let ws = null;
 let reconnectTimer = null;
 let currentConfig = { confidence_threshold: 0.35 };
+let ticketCounter = 8921;
+
 const isVercel = window.location.hostname.includes("vercel.app") || window.location.protocol === "file:";
 
 document.addEventListener("DOMContentLoaded", () => {
-  initConnection();
-  setupEventListeners();
-  loadMetricsAndConfig();
+  initGatewayConnection();
+  setupEventHandlers();
+  fetchTelemetryConfig();
 });
 
 // -------------------------------------------------------------
-// Connection Management (WebSocket on Local, REST on Cloud/Vercel)
+// Gateway Connection (WebSocket for Localhost, Cloud REST for Vercel)
 // -------------------------------------------------------------
-function initConnection() {
+function initGatewayConnection() {
   const wsStatusEl = document.getElementById("wsStatus");
-  const wsTextEl = wsStatusEl.querySelector(".status-text");
+  const wsTextEl = wsStatusEl.querySelector(".status-label");
 
   if (isVercel) {
-    wsStatusEl.className = "connection-status connected";
-    wsTextEl.textContent = "Cloud API Ready";
+    wsStatusEl.className = "status-indicator";
+    wsTextEl.textContent = "Cloud Gateway Active";
     return;
   }
 
@@ -30,8 +32,8 @@ function initConnection() {
     ws = new WebSocket(wsUrl);
 
     ws.onopen = () => {
-      wsStatusEl.className = "connection-status connected";
-      wsTextEl.textContent = "Live WS Connected";
+      wsStatusEl.className = "status-indicator";
+      wsTextEl.textContent = "Live WS Gateway Connected";
       if (reconnectTimer) {
         clearTimeout(reconnectTimer);
         reconnectTimer = null;
@@ -41,28 +43,28 @@ function initConnection() {
     ws.onmessage = (event) => {
       try {
         const data = JSON.parse(event.data);
-        handleWebSocketMessage(data);
+        handleStreamPayload(data);
       } catch (e) {
-        console.error("Failed to parse WS message:", e);
+        console.error("Payload parse error:", e);
       }
     };
 
     ws.onclose = () => {
-      wsStatusEl.className = "connection-status connected";
-      wsTextEl.textContent = "REST API Active";
+      wsStatusEl.className = "status-indicator";
+      wsTextEl.textContent = "REST Microservice Active";
     };
 
     ws.onerror = () => {
-      wsStatusEl.className = "connection-status connected";
-      wsTextEl.textContent = "REST API Active";
+      wsStatusEl.className = "status-indicator";
+      wsTextEl.textContent = "REST Microservice Active";
     };
   } catch (err) {
-    wsStatusEl.className = "connection-status connected";
-    wsTextEl.textContent = "REST API Active";
+    wsStatusEl.className = "status-indicator";
+    wsTextEl.textContent = "REST Microservice Active";
   }
 }
 
-function handleWebSocketMessage(data) {
+function handleStreamPayload(data) {
   const progressBar = document.getElementById("pipelineProgress");
   const progressText = document.getElementById("pipelineProgressText");
 
@@ -71,17 +73,17 @@ function handleWebSocketMessage(data) {
     progressText.textContent = data.message;
   } else if (data.type === "pipeline_complete") {
     progressBar.style.display = "none";
-    renderPipelineResult(data.result);
+    renderProcessedTicket(data.result);
   } else if (data.type === "error") {
     progressBar.style.display = "none";
-    alert("Error: " + data.error);
+    appendConsoleError(data.error);
   }
 }
 
 // -------------------------------------------------------------
-// UI Event Handlers
+// Event Handlers
 // -------------------------------------------------------------
-function setupEventListeners() {
+function setupEventHandlers() {
   const chatForm = document.getElementById("chatForm");
   const chatInput = document.getElementById("chatInput");
   const clearBtn = document.getElementById("clearChatBtn");
@@ -92,16 +94,14 @@ function setupEventListeners() {
   const thresholdSlider = document.getElementById("thresholdSlider");
   const thresholdValue = document.getElementById("thresholdValue");
 
-  // Chat submit
   chatForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const text = chatInput.value.trim();
     if (!text) return;
-    sendMessage(text);
+    submitTicket(text);
     chatInput.value = "";
   });
 
-  // Enter key in textarea (without shift) submits
   chatInput.addEventListener("keydown", (e) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
@@ -109,24 +109,29 @@ function setupEventListeners() {
     }
   });
 
-  // Quick Preset Pills
-  document.querySelectorAll(".preset-pill").forEach((pill) => {
-    pill.addEventListener("click", () => {
-      const presetText = pill.getAttribute("data-text");
+  document.querySelectorAll(".scenario-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const presetText = chip.getAttribute("data-text");
       if (presetText) {
         chatInput.value = presetText;
-        sendMessage(presetText);
+        submitTicket(presetText);
       }
     });
   });
 
-  // Clear Chat
   clearBtn.addEventListener("click", () => {
     const container = document.getElementById("messagesContainer");
+    ticketCounter++;
+    document.getElementById("currentTicketId").textContent = `#TCK-${ticketCounter}`;
     container.innerHTML = `
-      <div class="message-bubble bot-message intro-msg">
-        <div class="msg-author">Support Agent</div>
-        <p>Conversation cleared. Type a new message to test the NLP pipeline.</p>
+      <div class="thread-entry bot-entry system-intro">
+        <div class="entry-header">
+          <span class="entry-sender">TriageFlow Dispatcher</span>
+          <span class="entry-time">Console Reset</span>
+        </div>
+        <div class="entry-body">
+          <p>Console cleared. Inbound ticket stream ready for next simulation.</p>
+        </div>
       </div>
     `;
     document.getElementById("emptyInspector").style.display = "flex";
@@ -134,10 +139,9 @@ function setupEventListeners() {
     document.getElementById("latencyBadge").style.display = "none";
   });
 
-  // Metrics Modal
   toggleMetricsBtn.addEventListener("click", () => {
     metricsModal.style.display = "flex";
-    loadMetricsAndConfig();
+    fetchTelemetryConfig();
   });
 
   closeMetricsBtn.addEventListener("click", () => {
@@ -145,9 +149,7 @@ function setupEventListeners() {
   });
 
   metricsModal.addEventListener("click", (e) => {
-    if (e.target === metricsModal) {
-      metricsModal.style.display = "none";
-    }
+    if (e.target === metricsModal) metricsModal.style.display = "none";
   });
 
   thresholdSlider.addEventListener("input", (e) => {
@@ -164,29 +166,31 @@ function setupEventListeners() {
       });
       const data = await res.json();
       currentConfig.confidence_threshold = data.confidence_threshold;
-      alert(`Routing threshold updated to ${Math.round(data.confidence_threshold * 100)}%!`);
+      alert(`Escalation threshold updated to ${Math.round(data.confidence_threshold * 100)}%`);
     } catch (e) {
-      alert("Failed to update config: " + e.message);
+      alert("Configuration update failed: " + e.message);
     }
   });
 }
 
 // -------------------------------------------------------------
-// Message Sending (WebSocket or REST API)
+// Ticket Ingestion & Execution
 // -------------------------------------------------------------
-async function sendMessage(text) {
-  appendUserMessage(text);
+async function submitTicket(text) {
+  ticketCounter++;
+  const ticketId = `#TCK-${ticketCounter}`;
+  document.getElementById("currentTicketId").textContent = ticketId;
+
+  appendUserEntry(text, ticketId);
 
   const progressBar = document.getElementById("pipelineProgress");
   const progressText = document.getElementById("pipelineProgressText");
   progressBar.style.display = "flex";
-  progressText.textContent = "Processing message through 6-step NLP pipeline...";
+  progressText.textContent = "Stage 1: Normalizing and evaluating lexical tokens...";
 
-  // If local WebSocket is open, use WS
   if (!isVercel && ws && ws.readyState === WebSocket.OPEN) {
     ws.send(JSON.stringify({ message: text }));
   } else {
-    // REST API call (Vercel serverless / HTTP fallback)
     try {
       const response = await fetch("/api/process", {
         method: "POST",
@@ -196,40 +200,51 @@ async function sendMessage(text) {
       if (!response.ok) throw new Error(`HTTP ${response.status}: ${response.statusText}`);
       const result = await response.json();
       progressBar.style.display = "none";
-      renderPipelineResult(result);
+      renderProcessedTicket(result);
     } catch (err) {
       progressBar.style.display = "none";
-      appendBotError("Failed to process message: " + err.message);
+      appendConsoleError("Processing pipeline error: " + err.message);
     }
   }
 }
 
-function appendUserMessage(text) {
+function appendUserEntry(text, ticketId) {
   const container = document.getElementById("messagesContainer");
-  const bubble = document.createElement("div");
-  bubble.className = "message-bubble user-message";
-  bubble.textContent = text;
-  container.appendChild(bubble);
+  const entry = document.createElement("div");
+  entry.className = "thread-entry user-entry";
+  entry.innerHTML = `
+    <div class="entry-header">
+      <span class="entry-sender">Inbound Query (${ticketId})</span>
+      <span class="entry-time">${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+    </div>
+    <div class="entry-body">${escapeHtml(text)}</div>
+  `;
+  container.appendChild(entry);
   container.scrollTop = container.scrollHeight;
 }
 
-function appendBotError(errorText) {
+function appendConsoleError(errorText) {
   const container = document.getElementById("messagesContainer");
-  const bubble = document.createElement("div");
-  bubble.className = "message-bubble bot-message";
-  bubble.style.borderColor = "var(--danger)";
-  bubble.textContent = "⚠️ " + errorText;
-  container.appendChild(bubble);
+  const entry = document.createElement("div");
+  entry.className = "thread-entry bot-entry";
+  entry.style.borderColor = "var(--danger)";
+  entry.innerHTML = `
+    <div class="entry-header">
+      <span class="entry-sender" style="color: var(--danger)">System Exception</span>
+    </div>
+    <div class="entry-body">${escapeHtml(errorText)}</div>
+  `;
+  container.appendChild(entry);
   container.scrollTop = container.scrollHeight;
 }
 
 // -------------------------------------------------------------
-// Render Results in Chat & Pipeline Inspector
+// Telemetry & Results Rendering
 // -------------------------------------------------------------
-function renderPipelineResult(result) {
+function renderProcessedTicket(result) {
   const container = document.getElementById("messagesContainer");
-  const botBubble = document.createElement("div");
-  botBubble.className = "message-bubble bot-message";
+  const botEntry = document.createElement("div");
+  botEntry.className = "thread-entry bot-entry";
 
   const routing = result.step_6_routing;
   const classification = result.step_5_classification;
@@ -238,61 +253,65 @@ function renderPipelineResult(result) {
   const reduction = result.step_4_clauses.reduction;
 
   const isEscalated = routing.is_low_confidence;
-  const statusBadgeClass = isEscalated ? "tag-escalate" : "tag-dept";
+  const statusPillClass = isEscalated ? "pill-escalated" : "pill-routed";
 
-  botBubble.innerHTML = `
-    <div class="msg-author">Support Assistant</div>
-    <p style="white-space: pre-wrap;">${escapeHtml(llm.draft_reply)}</p>
-    <div class="meta-tags">
-      <span class="tag-badge ${statusBadgeClass}">🏢 ${escapeHtml(routing.target_department)}</span>
-      <span class="tag-badge tag-cat">🏷️ ${escapeHtml(classification.predicted_category)} (${classification.confidence_percentage})</span>
-      ${spelling.has_corrections ? `<span class="tag-badge" style="background: rgba(245,158,11,0.2); color: #fbbf24;">✏️ ${spelling.stats.corrected_count} typos fixed</span>` : ''}
-      ${reduction.word_reduction_percent > 5 ? `<span class="tag-badge" style="background: rgba(16,185,129,0.2); color: #34d399;">✂️ -${reduction.word_reduction_percent}% tokens</span>` : ''}
+  botEntry.innerHTML = `
+    <div class="entry-header">
+      <span class="entry-sender">TriageFlow Tier-1 Response</span>
+      <span class="entry-time">${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
     </div>
-    <div class="msg-meta">Processed in ${result.metadata.processing_time_ms}ms &bull; Routed: ${escapeHtml(routing.route_status)}</div>
+    <div class="entry-body" style="white-space: pre-wrap;">${escapeHtml(llm.draft_reply)}</div>
+    <div class="entry-pills">
+      <span class="pill ${statusPillClass}">Queue: ${escapeHtml(routing.target_department)}</span>
+      <span class="pill pill-category">Intent: ${escapeHtml(classification.predicted_category)} (${classification.confidence_percentage})</span>
+      ${spelling.has_corrections ? `<span class="pill" style="color: #fbbf24;">${spelling.stats.corrected_count} typos fixed</span>` : ''}
+      ${reduction.word_reduction_percent > 5 ? `<span class="pill" style="color: #34d399;">-${reduction.word_reduction_percent}% tokens</span>` : ''}
+    </div>
+    <div class="entry-telemetry-meta">Latency: ${result.metadata.processing_time_ms}ms &bull; Status: ${escapeHtml(routing.route_status)}</div>
   `;
-  container.appendChild(botBubble);
+  container.appendChild(botEntry);
   container.scrollTop = container.scrollHeight;
 
-  // Update Inspector Column
+  // Reveal Telemetry Pane
   document.getElementById("emptyInspector").style.display = "none";
   document.getElementById("pipelineStepsView").style.display = "flex";
 
-  // Latency Badge
+  // Latency Pill
   const latencyBadge = document.getElementById("latencyBadge");
   const latencyVal = document.getElementById("latencyValue");
   latencyBadge.style.display = "inline-flex";
   latencyVal.textContent = result.metadata.processing_time_ms;
 
-  // Step 1: Clean
+  // Stage 1: Clean
   document.getElementById("step1Cleaned").textContent = result.step_1_clean.cleaned_text;
+  document.getElementById("step1TokensCount").textContent = `${result.step_1_clean.tokens_count} tokens`;
 
-  // Step 2: Spelling
+  // Stage 2: Spelling
   const typoBadge = document.getElementById("typoBadge");
   const typosList = document.getElementById("typosList");
   const step2Corrected = document.getElementById("step2Corrected");
 
-  typoBadge.textContent = `${spelling.stats.corrected_count} typos fixed`;
+  typoBadge.textContent = `${spelling.stats.corrected_count} typos repaired`;
   step2Corrected.textContent = spelling.corrected_text;
 
   typosList.innerHTML = "";
   if (spelling.corrections && spelling.corrections.length > 0) {
     spelling.corrections.forEach((c) => {
-      const chip = document.createElement("span");
-      chip.className = "typo-chip";
-      chip.innerHTML = `
-        <span class="typo-orig">${escapeHtml(c.original)}</span>
+      const item = document.createElement("span");
+      item.className = "typo-item";
+      item.innerHTML = `
+        <span>${escapeHtml(c.original)}</span>
         <span class="typo-arrow">&rarr;</span>
         <span class="typo-fixed">${escapeHtml(c.corrected)}</span>
-        <span class="typo-tag">d=${c.edit_distance}</span>
+        <span class="typo-dist">(d=${c.edit_distance})</span>
       `;
-      typosList.appendChild(chip);
+      typosList.appendChild(item);
     });
   } else {
-    typosList.innerHTML = `<span style="font-size: 0.78rem; color: var(--text-muted);">No spelling errors detected.</span>`;
+    typosList.innerHTML = `<span style="font-size: 0.74rem; color: var(--text-muted); font-family: var(--font-mono);">Zero lexical anomalies detected.</span>`;
   }
 
-  // Step 3: Lemmas & POS
+  // Stage 3: Syntactic POS
   const densityBadge = document.getElementById("densityBadge");
   const nounsContainer = document.getElementById("nounsContainer");
   const verbsContainer = document.getElementById("verbsContainer");
@@ -302,32 +321,32 @@ function renderPipelineResult(result) {
 
   nounsContainer.innerHTML = "";
   result.step_3_linguistics.nouns.forEach((noun) => {
-    const chip = document.createElement("span");
-    chip.className = "pos-chip noun-chip";
-    chip.textContent = noun;
-    nounsContainer.appendChild(chip);
+    const badge = document.createElement("span");
+    badge.className = "pos-badge noun-badge";
+    badge.textContent = noun;
+    nounsContainer.appendChild(badge);
   });
   if (result.step_3_linguistics.nouns.length === 0) {
-    nounsContainer.innerHTML = `<span style="color: var(--text-muted); font-size: 0.75rem;">None</span>`;
+    nounsContainer.innerHTML = `<span style="color: var(--text-muted); font-size: 0.72rem;">None</span>`;
   }
 
   verbsContainer.innerHTML = "";
   result.step_3_linguistics.verbs.forEach((verb) => {
-    const chip = document.createElement("span");
-    chip.className = "pos-chip verb-chip";
-    chip.textContent = verb;
-    verbsContainer.appendChild(chip);
+    const badge = document.createElement("span");
+    badge.className = "pos-badge verb-badge";
+    badge.textContent = verb;
+    verbsContainer.appendChild(badge);
   });
   if (result.step_3_linguistics.verbs.length === 0) {
-    verbsContainer.innerHTML = `<span style="color: var(--text-muted); font-size: 0.75rem;">None</span>`;
+    verbsContainer.innerHTML = `<span style="color: var(--text-muted); font-size: 0.72rem;">None</span>`;
   }
 
-  // Step 4: Critical Clauses
+  // Stage 4: Critical Clauses
   const reductionBadge = document.getElementById("reductionBadge");
   const step4Query = document.getElementById("step4Query");
   const clauseTableBody = document.getElementById("clauseTableBody");
 
-  reductionBadge.textContent = `Tokens reduced: ${reduction.word_reduction_percent}%`;
+  reductionBadge.textContent = `Token savings: ${reduction.word_reduction_percent}%`;
   step4Query.textContent = result.step_4_clauses.critical_query;
 
   clauseTableBody.innerHTML = "";
@@ -338,7 +357,7 @@ function renderPipelineResult(result) {
       const row = document.createElement("tr");
       if (isSelected) row.className = "selected-row";
       row.innerHTML = `
-        <td title="${escapeHtml(sc.text)}">${escapeHtml(truncate(sc.text, 35))}</td>
+        <td title="${escapeHtml(sc.text)}">${escapeHtml(truncate(sc.text, 30))}</td>
         <td>${sc.ngram_score}</td>
         <td>${sc.tfidf_score}</td>
         <td><strong>${sc.combined_score}</strong> ${isSelected ? '✓' : ''}</td>
@@ -346,16 +365,18 @@ function renderPipelineResult(result) {
       clauseTableBody.appendChild(row);
     });
   } else {
-    clauseTableBody.innerHTML = `<tr><td colspan="4" style="color: var(--text-muted);">Single clause message.</td></tr>`;
+    clauseTableBody.innerHTML = `<tr><td colspan="4" style="color: var(--text-muted);">Atomic single-clause message.</td></tr>`;
   }
 
-  // Step 5 & 6: Classification & Routing
+  // Stage 5 & 6: Classification & Routing
   const routingAlert = document.getElementById("routingAlert");
   const routingDeptName = document.getElementById("routingDeptName");
   const routingReason = document.getElementById("routingReason");
+  const routingStatusBadge = document.getElementById("routingStatusBadge");
   const probBarsContainer = document.getElementById("probBarsContainer");
 
-  routingAlert.className = isEscalated ? "routing-alert escalated" : "routing-alert";
+  routingAlert.className = isEscalated ? "routing-decision-card escalated" : "routing-decision-card";
+  routingStatusBadge.textContent = routing.route_status;
   routingDeptName.textContent = routing.target_department;
   routingReason.textContent = routing.routing_reason;
 
@@ -367,33 +388,33 @@ function renderPipelineResult(result) {
     const pct = Math.round(prob * 100);
     const isTop = cat === topCat;
     const row = document.createElement("div");
-    row.className = "prob-row";
+    row.className = "prob-line";
     row.innerHTML = `
-      <div class="prob-info">
-        <span class="prob-name">${escapeHtml(cat)} ${isTop ? '★' : ''}</span>
-        <span class="prob-pct">${pct}%</span>
+      <div class="prob-meta">
+        <span class="prob-class">${escapeHtml(cat)}</span>
+        <span class="prob-val">${pct}%</span>
       </div>
-      <div class="prob-bar-track">
-        <div class="prob-bar-fill ${isTop ? 'top-fill' : ''}" style="width: ${pct}%"></div>
+      <div class="prob-track">
+        <div class="prob-fill ${isTop ? 'is-winner' : ''}" style="width: ${pct}%"></div>
       </div>
     `;
     probBarsContainer.appendChild(row);
   }
 
-  // Step 7: LLM Draft
+  // Stage 7: LLM Synthesis
   const llmReplyBox = document.getElementById("llmReplyBox");
   const llmSourceBadge = document.getElementById("llmSourceBadge");
   const promptText = document.getElementById("promptText");
 
   llmReplyBox.textContent = llm.draft_reply;
-  llmSourceBadge.textContent = llm.source;
+  llmSourceBadge.textContent = llm.source.includes("gemini") ? "Gemini 1.5 Flash" : "Deterministic Engine";
   promptText.textContent = llm.prompt_used;
 }
 
 // -------------------------------------------------------------
-// Load Metrics & Config from Server
+// Telemetry & Config Retrieval
 // -------------------------------------------------------------
-async function loadMetricsAndConfig() {
+async function fetchTelemetryConfig() {
   try {
     const configRes = await fetch("/api/config");
     if (configRes.ok) {
@@ -426,14 +447,13 @@ async function loadMetricsAndConfig() {
           document.getElementById("metricRoutingAcc").textContent =
             er.routing_evaluation.routing_accuracy_percent + "%";
         }
-
         if (er.confusion_matrix) {
           renderConfusionMatrix(er.confusion_matrix);
         }
       }
     }
   } catch (e) {
-    console.warn("Could not fetch metrics:", e);
+    console.warn("Telemetry fetch error:", e);
   }
 }
 
@@ -455,8 +475,8 @@ function renderConfusionMatrix(cmData) {
     for (let j = 0; j < labels.length; j++) {
       const val = matrix[i][j];
       const isDiag = i === j;
-      const bg = isDiag && val > 0 ? "rgba(16, 185, 129, 0.2)" : "";
-      html += `<td style="background: ${bg}; font-weight: ${isDiag ? 'bold' : 'normal'}">${val}</td>`;
+      const bg = isDiag && val > 0 ? "rgba(16, 185, 129, 0.15)" : "";
+      html += `<td style="background: ${bg}; font-weight: ${isDiag ? '600' : 'normal'}">${val}</td>`;
     }
     html += `</tr>`;
   }
@@ -465,7 +485,7 @@ function renderConfusionMatrix(cmData) {
 }
 
 // -------------------------------------------------------------
-// Utilities
+// String Utilities
 // -------------------------------------------------------------
 function escapeHtml(str) {
   if (!str) return "";
