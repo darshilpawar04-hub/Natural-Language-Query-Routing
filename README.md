@@ -9,7 +9,7 @@
 [![Vercel Deployment](https://img.shields.io/badge/Vercel-Serverless-black.svg?logo=vercel&logoColor=white)](https://vercel.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-> **Live Production Dashboard:** [https://customer-support-agent-dpbyte.vercel.app](https://customer-support-agent-dpbyte.vercel.app)
+> **Live Production Dashboard:** [https://customer-support-agent-dpbyte.vercel.app](https://customer-support-agent-pied-theta.vercel.app)
 
 TriageFlow is a lightweight, low-latency ($<80\text{ms}$) ticket preprocessing and automated routing microservice. It intercepts raw, noisy customer messages, corrects typos using Levenshtein candidate generation and Laplace-smoothed bigram probability models, extracts high-density critical clauses to prune conversational preamble, and routes queries via a Multinomial Naive Bayes classifier before dispatching a condensed payload to LLMs for automated resolution.
 
