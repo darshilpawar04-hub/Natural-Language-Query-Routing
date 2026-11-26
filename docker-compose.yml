@@ -8,5 +8,4 @@ services:
       - "8000:8000"
     environment:
       - PYTHONUNBUFFERED=1
-      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
     restart: unless-stopped

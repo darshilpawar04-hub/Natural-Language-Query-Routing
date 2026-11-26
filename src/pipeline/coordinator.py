@@ -11,7 +11,7 @@ from src.pipeline.spell_checker import SpellChecker
 from src.pipeline.linguist import TextLinguist
 from src.pipeline.clause_extractor import ClauseExtractor
 from src.pipeline.classifier import SupportClassifier
-from src.pipeline.llm_agent import LLMAgent
+from src.pipeline.response_generator import ResponseGenerator
 
 
 class PipelineCoordinator:
@@ -26,7 +26,7 @@ class PipelineCoordinator:
         self.spell_checker: Optional[SpellChecker] = None
         self.clause_extractor: Optional[ClauseExtractor] = None
         self.classifier: Optional[SupportClassifier] = None
-        self.llm_agent = LLMAgent()
+        self.response_generator = ResponseGenerator()
 
     def load_artifacts(self):
         """Loads all artifacts once at startup."""
@@ -92,7 +92,7 @@ class PipelineCoordinator:
 
     def process_message(self, raw_message: str) -> Dict[str, Any]:
         """
-        Executes the full 6-step text processing, classification, routing, and LLM drafting pipeline.
+        Executes the full 6-step statistical NLP text processing, classification, and routing pipeline.
         Returns exhaustive details for every step for visualization and auditing.
         """
         if not self.is_loaded:
@@ -122,12 +122,12 @@ class PipelineCoordinator:
         # Step 5 & 6: Naive Bayes Classification & Department Routing
         classification_result = self.classifier.predict_and_route(critical_query)
 
-        # Step 7: Draft LLM Reply
-        llm_result = self.llm_agent.draft_reply(
+        # Step 7: Deterministic Template Response Generation (NLG)
+        response_result = self.response_generator.generate(
             critical_query=critical_query,
             category=classification_result["category"],
             department=classification_result["target_department"],
-            is_low_confidence=classification_result["is_low_confidence"]
+            is_low_confidence=classification_result["is_low_confidence"],
         )
 
         total_elapsed_ms = round((time.time() - start_time) * 1000, 2)
@@ -160,6 +160,7 @@ class PipelineCoordinator:
             "step_4_clauses": {
                 "critical_query": critical_query,
                 "full_corrected_backup": clause_result["full_corrected_backup"],
+                "selected_clauses": clause_result["selected_clauses"],
                 "reduction": clause_result["reduction"],
                 "scored_clauses": clause_result["scored_clauses"]
             },
@@ -175,9 +176,5 @@ class PipelineCoordinator:
                 "is_low_confidence": classification_result["is_low_confidence"],
                 "routing_reason": classification_result["routing_reason"]
             },
-            "step_7_llm_draft": {
-                "draft_reply": llm_result["draft_reply"],
-                "source": llm_result["source"],
-                "prompt_used": llm_result["prompt_used"]
-            }
+            "step_7_response": response_result
         }

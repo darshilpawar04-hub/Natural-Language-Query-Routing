@@ -26,11 +26,12 @@ def test_pipeline():
     print(f"  Step 4 (Critical):  {res1['step_4_clauses']['critical_query']}")
     print(f"  Step 5 (Category):  {res1['step_5_classification']['predicted_category']} ({res1['step_5_classification']['confidence_percentage']})")
     print(f"  Step 6 (Routing):   {res1['step_6_routing']['target_department']}")
-    print(f"  Step 7 (LLM Draft): {res1['step_7_llm_draft']['draft_reply'][:90]}...")
+    print(f"  Step 7 (Response):  {res1['step_7_response']['ticket_reference']} -> {res1['step_7_response']['generated_response'].splitlines()[2][:70]}...")
 
     assert res1['step_5_classification']['predicted_category'] == "Billing"
     assert res1['step_6_routing']['target_department'] == "Finance & Billing Support"
     assert res1['step_2_spelling']['stats']['corrected_count'] >= 3
+    assert "Ticket Reference:" in res1['step_7_response']['generated_response']
     print("PASS: Billing typos corrected and routed to Finance & Billing Support.")
 
     # Test 2: Technical crash query

@@ -17,8 +17,8 @@ from src.pipeline.coordinator import PipelineCoordinator
 from src.config import DEPARTMENT_MAPPING, CONFIDENCE_THRESHOLD, MODELS_DIR
 
 app = FastAPI(
-    title="TriageFlow API",
-    description="Vercel Serverless Backend for NLP Auto-Correct and Query Routing",
+    title="NLP Query Normalization & Routing API",
+    description="Serverless Backend for Statistical NLP Auto-Correct, Clause Extraction, and Naive Bayes Query Routing",
     version="1.0.0",
     redirect_slashes=False
 )

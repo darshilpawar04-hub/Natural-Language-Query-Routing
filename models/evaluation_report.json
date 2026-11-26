@@ -1,8 +1,8 @@
 {
   "typo_evaluation": {
     "total_injected_typos": 37,
-    "correctly_fixed_typos": 32,
-    "typo_accuracy_percent": 86.49,
+    "correctly_fixed_typos": 33,
+    "typo_accuracy_percent": 89.19,
     "false_positives": 5
   },
   "routing_evaluation": {
@@ -15,7 +15,7 @@
     "avg_char_reduction_percent": 0.85
   },
   "system_performance": {
-    "avg_latency_ms": 556.14
+    "avg_latency_ms": 23.05
   },
   "classification_metrics": {
     "Account Access": {

@@ -1,5 +1,4 @@
-"""Configuration settings for the Intelligent Customer Support Agent."""
-import os
+"""Configuration settings for the NLP Text Normalization & Query Routing Pipeline."""
 from pathlib import Path
 
 # Base paths
@@ -24,6 +23,3 @@ DEPARTMENT_MAPPING = {
 # Categories
 CATEGORIES = list(DEPARTMENT_MAPPING.keys())
 
-# LLM Configuration
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
-LLM_MODEL_NAME = "gemini-1.5-flash"  # or gemini-2.0-flash / fallback

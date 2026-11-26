@@ -3,329 +3,379 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TriageFlow | Ticket Normalization & Routing Microservice</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>NLP Query Normalization & Routing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="app-layout">
-    <!-- Navigation Bar -->
-    <header class="navbar">
-      <div class="brand">
-        <div class="brand-logo">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-          </svg>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <svg class="brand-mark" width="24" height="28" viewBox="0 0 24 28" fill="none" aria-hidden="true">
+          <polyline points="4 10 12 4 20 10" stroke="#f8f8f8" stroke-width="2" stroke-linecap="square" />
+          <polyline points="4 15 12 9 20 15" stroke="#f8f8f8" stroke-width="2" stroke-linecap="square" />
+          <polyline points="4 20 12 14 20 20" stroke="#b4e817" stroke-width="2" stroke-linecap="square" />
+          <polyline points="4 25 12 19 20 25" stroke="#f8f8f8" stroke-width="2" stroke-linecap="square" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-line">Natural Language</span>
+          <span class="brand-line">Query Routing</span>
         </div>
-        <div class="brand-info">
-          <span class="brand-name">TriageFlow</span>
-          <span class="brand-tag">Ticket Normalization & Routing Engine</span>
-        </div>
-      </div>
+      </a>
 
-      <div class="navbar-meta">
-        <div class="status-indicator" id="wsStatus">
-          <span class="status-bullet"></span>
-          <span class="status-label">Gateway Connected</span>
-        </div>
-        <button class="nav-btn" id="toggleMetricsBtn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 20V10M12 20V4M6 20v-6"></path>
-          </svg>
-          Benchmarks & Metrics
-        </button>
-        <a href="https://github.com/darshilpawar04-hub/customer-support-agent" target="_blank" rel="noopener noreferrer" class="nav-btn git-btn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-          </svg>
-          GitHub
-        </a>
-      </div>
-    </header>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#analyzer" class="nav-link">Analyzer</a>
+        <a href="#pipeline" class="nav-link">Pipeline</a>
+        <a href="#evaluation" class="nav-link">Evaluation</a>
+        <a href="#architecture" class="nav-link">Models</a>
+      </nav>
+    </div>
+  </header>
 
-    <!-- Main Workspace Grid -->
-    <main class="workspace-grid">
-      <!-- Left Panel: Inbound Tickets & Interactive Triage Console -->
-      <section class="panel-section console-panel">
-        <div class="panel-container">
-          <div class="panel-header">
-            <div class="panel-title-group">
-              <h3>Inbound Ticket Console</h3>
-              <span class="ticket-id-tag" id="currentTicketId">#TCK-8921</span>
-            </div>
-            <button class="text-action-btn" id="clearChatBtn">Reset Console</button>
-          </div>
+  <!-- Lime Announcement Strip -->
+  <div class="ribbon-bar">
+    <div class="container ribbon-inner">
+      <span>6-Stage Statistical NLP Pipeline &mdash; Text Normalization &middot; Bigram Spell Correction &middot; POS &amp; Lemmatization &middot; Clause Extraction &middot; Naive Bayes</span>
+    </div>
+  </div>
 
-          <!-- Sample Enterprise Scenarios -->
-          <div class="scenarios-bar">
-            <span class="scenarios-caption">Simulate Inbound Queries:</span>
-            <div class="scenarios-scroll">
-              <button class="scenario-chip" data-text="my paymnet failed at chekout and i cant recieve my refund for invioce 1024">
-                <span class="chip-cat">Billing</span> Typo-heavy Refund
-              </button>
-              <button class="scenario-chip" data-text="So honestly I was just sitting at home drinking my morning coffee when I checked my banking app and saw a weird double deduction of 89 dollars from your website. I didn't even buy anything twice, so please reverse this charge and issue my refund as soon as possible.">
-                <span class="chip-cat">Billing</span> Rambling Preamble
-              </button>
-              <button class="scenario-chip" data-text="the mobil app keeps crashin whenevr i open setings on my iphon">
-                <span class="chip-cat">Eng</span> Mobile App Crash
-              </button>
-              <button class="scenario-chip" data-text="i forgot my passwrd and the reset mesage is not arivin in my inbx">
-                <span class="chip-cat">Security</span> 2FA Locked
-              </button>
-              <button class="scenario-chip" data-text="the delivry corier left the pakage in the rain and now the item is damagd">
-                <span class="chip-cat">Logistics</span> Damaged Parcel
-              </button>
-              <button class="scenario-chip" data-text="wat are the pricin plans and featur difrences for anual subcription">
-                <span class="chip-cat">Triage</span> Ambiguous Query
-              </button>
-            </div>
-          </div>
-
-          <!-- Message Thread -->
-          <div class="thread-viewport" id="messagesContainer">
-            <div class="thread-entry bot-entry system-intro">
-              <div class="entry-header">
-                <span class="entry-sender">TriageFlow Dispatcher</span>
-                <span class="entry-time">Ready</span>
-              </div>
-              <div class="entry-body">
-                <p>Inbound ticket processing pipeline active. Type any raw, typo-ridden, or rambling customer message below. The 6-stage NLP microservice will normalize text, fix typos with bigram probability, strip conversational filler, classify domain intent, and route to the correct team with sub-80ms latency.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Streaming Pipeline Progress -->
-          <div class="pipeline-status-banner" id="pipelineProgress" style="display: none;">
-            <div class="spinner-ring"></div>
-            <span id="pipelineProgressText" class="progress-message">Executing pipeline...</span>
-          </div>
-
-          <!-- Ticket Input Form -->
-          <form class="ticket-composer" id="chatForm">
-            <textarea
-              id="chatInput"
-              rows="2"
-              placeholder="Paste or type raw customer inquiry (e.g. 'my paymnet failed at chekout...')"
-              required
-            ></textarea>
-            <button type="submit" id="sendBtn" class="primary-submit-btn">
-              <span>Process</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </button>
-          </form>
-        </div>
-      </section>
-
-      <!-- Right Panel: Live Telemetry & Pipeline Inspector -->
-      <section class="panel-section telemetry-panel">
-        <div class="panel-container">
-          <div class="panel-header">
-            <div class="panel-title-group">
-              <h3>Pipeline Telemetry & Diagnostics</h3>
-              <span class="panel-subtitle">Stage-by-stage feature extraction</span>
-            </div>
-            <div class="latency-pill" id="latencyBadge" style="display: none;">
-              <span class="latency-dot"></span>
-              <span id="latencyValue">0</span> ms
-            </div>
-          </div>
-
-          <div class="telemetry-body" id="inspectorContent">
-            <!-- Idle Empty State -->
-            <div class="empty-telemetry" id="emptyInspector">
-              <div class="empty-icon-box">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                  <polyline points="14 2 14 8 20 8"></polyline>
-                  <line x1="16" y1="13" x2="8" y2="13"></line>
-                  <line x1="16" y1="17" x2="8" y2="17"></line>
-                  <polyline points="10 9 9 9 8 9"></polyline>
-                </svg>
-              </div>
-              <h4>Awaiting Inbound Ticket</h4>
-              <p>Submit a customer query or click one of the simulated scenarios on the left to inspect raw features, typo candidate rankings, and classification probabilities.</p>
-            </div>
-
-            <!-- Active Telemetry View -->
-            <div class="telemetry-stages" id="pipelineStepsView" style="display: none;">
-              
-              <!-- Stage 1: Text Normalization -->
-              <div class="stage-block" id="step1Card">
-                <div class="stage-header">
-                  <span class="stage-index">01</span>
-                  <h5>Text Normalization</h5>
-                  <span class="tag-meta" id="step1TokensCount">0 tokens</span>
-                </div>
-                <div class="stage-content">
-                  <div class="code-box">
-                    <span class="code-label">Normalized Input:</span>
-                    <p class="code-text" id="step1Cleaned"></p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Stage 2: Contextual Spell Checker -->
-              <div class="stage-block" id="step2Card">
-                <div class="stage-header">
-                  <span class="stage-index">02</span>
-                  <h5>Contextual Typo Correction</h5>
-                  <span class="tag-pill tag-warning" id="typoBadge">0 typos resolved</span>
-                </div>
-                <div class="stage-content">
-                  <div class="typo-resolutions-grid" id="typosList"></div>
-                  <div class="code-box" style="margin-top: 8px;">
-                    <span class="code-label">Repaired Output:</span>
-                    <p class="code-text" id="step2Corrected"></p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Stage 3: Lexical & Syntactic POS Analysis -->
-              <div class="stage-block" id="step3Card">
-                <div class="stage-header">
-                  <span class="stage-index">03</span>
-                  <h5>Syntactic & POS Analysis</h5>
-                  <span class="tag-pill tag-info" id="densityBadge">Density: 0%</span>
-                </div>
-                <div class="stage-content">
-                  <div class="pos-group">
-                    <span class="pos-label">Key Entities (Nouns):</span>
-                    <div class="pos-chips-wrap" id="nounsContainer"></div>
-                  </div>
-                  <div class="pos-group" style="margin-top: 6px;">
-                    <span class="pos-label">Key Actions (Verbs):</span>
-                    <div class="pos-chips-wrap" id="verbsContainer"></div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Stage 4: Critical Clause Extraction (Token Compression) -->
-              <div class="stage-block" id="step4Card">
-                <div class="stage-header">
-                  <span class="stage-index">04</span>
-                  <h5>Critical Clause Extraction</h5>
-                  <span class="tag-pill tag-success" id="reductionBadge">0% token savings</span>
-                </div>
-                <div class="stage-content">
-                  <div class="code-box condensed-box">
-                    <span class="code-label">Condensed Query for LLM Ingestion:</span>
-                    <p class="code-text highlight-query" id="step4Query"></p>
-                  </div>
-                  <div class="clause-table-wrapper">
-                    <table class="data-table" id="clauseTable">
-                      <thead>
-                        <tr>
-                          <th>Clause Segment</th>
-                          <th>N-Gram LM</th>
-                          <th>TF-IDF</th>
-                          <th>Combined</th>
-                        </tr>
-                      </thead>
-                      <tbody id="clauseTableBody"></tbody>
-                    </table>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Stage 5 & 6: Naive Bayes Classification & Routing -->
-              <div class="stage-block" id="step56Card">
-                <div class="stage-header">
-                  <span class="stage-index">05</span>
-                  <h5>Classification & Queue Routing</h5>
-                </div>
-                <div class="stage-content">
-                  <div class="routing-decision-card" id="routingAlert">
-                    <div class="decision-header">
-                      <span class="decision-meta">Assigned Department</span>
-                      <span class="decision-status" id="routingStatusBadge">Directly Routed</span>
-                    </div>
-                    <div class="decision-target" id="routingDeptName">Finance & Billing Support</div>
-                    <p class="decision-reason" id="routingReason"></p>
-                  </div>
-
-                  <div class="probability-distribution" id="probBarsContainer"></div>
-                </div>
-              </div>
-
-              <!-- Stage 7: LLM Synthesis -->
-              <div class="stage-block" id="step7Card">
-                <div class="stage-header">
-                  <span class="stage-index">06</span>
-                  <h5>Automated Tier-1 Response Draft</h5>
-                  <span class="tag-meta" id="llmSourceBadge">Production Model</span>
-                </div>
-                <div class="stage-content">
-                  <div class="draft-response-box" id="llmReplyBox"></div>
-                  <details class="prompt-inspector">
-                    <summary>View Structured System Prompt</summary>
-                    <pre class="prompt-code" id="promptText"></pre>
-                  </details>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- Evaluation Benchmarks Modal -->
-    <div class="modal-backdrop" id="metricsModal" style="display: none;">
-      <div class="modal-dialog">
-        <div class="modal-header">
-          <div>
-            <h4>Model Benchmarks & Performance Metrics</h4>
-            <span class="modal-caption">5-Fold Stratified Cross-Validation on held-out support corpus</span>
-          </div>
-          <button class="modal-close" id="closeMetricsBtn">&times;</button>
-        </div>
-        <div class="modal-body">
-          <div class="kpi-grid">
-            <div class="kpi-item">
-              <span class="kpi-num" id="metricAccuracy">94.8%</span>
-              <span class="kpi-label">Classification Accuracy</span>
-            </div>
-            <div class="kpi-item">
-              <span class="kpi-num" id="metricPrecision">95.2%</span>
-              <span class="kpi-label">Weighted F1-Score</span>
-            </div>
-            <div class="kpi-item">
-              <span class="kpi-num" id="metricTypoAcc">86.5%</span>
-              <span class="kpi-label">Typo Recovery Rate</span>
-            </div>
-            <div class="kpi-item">
-              <span class="kpi-num" id="metricRoutingAcc">87.5%</span>
-              <span class="kpi-label">Routing Precision</span>
-            </div>
-          </div>
-
-          <h5 class="subheading">Confusion Matrix</h5>
-          <div class="matrix-table-wrap">
-            <table class="matrix-table" id="cmTable">
-              <tbody id="cmTableBody"></tbody>
-            </table>
-          </div>
-
-          <div class="threshold-slider-box">
-            <div class="slider-header">
-              <span class="slider-title">Automated Triage Escalation Threshold</span>
-              <span class="slider-value" id="thresholdValue">35%</span>
-            </div>
-            <div class="slider-row">
-              <input type="range" id="thresholdSlider" min="0.2" max="0.8" step="0.05" value="0.35" />
-              <button class="secondary-btn" id="saveThresholdBtn">Apply</button>
-            </div>
-            <p class="slider-hint">Predictions with posterior probability below this threshold are automatically escalated to the Human Triage Review queue.</p>
-          </div>
+  <!-- Editorial Hero -->
+  <section class="hero-section" id="top">
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="hero-title">
+          Normalizing noisy support text, repairing typos, and routing intent through statistical NLP.
+        </h1>
+        <p class="hero-subtitle">
+          Deterministic lexical preprocessing, Laplace-smoothed bigram spelling recovery, syntactic clause scoring, and Multinomial Naive Bayes classification.
+        </p>
+        <div class="hero-actions">
+          <a href="#analyzer" class="outline-btn" id="jumpAnalyzerBtn">Analyze query &rarr;</a>
         </div>
       </div>
     </div>
-  </div>
+  </section>
+
+  <!-- Primary NLP Analyzer Band -->
+  <main>
+    <section class="band-black" id="analyzer">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">01 / Input &amp; Preprocessing</span>
+            <h2>Query Analyzer</h2>
+          </div>
+          <button type="button" class="text-btn" id="clearInputBtn">Clear</button>
+        </div>
+
+        <form id="nlpForm" class="input-panel">
+          <label for="queryInput" class="sr-only">Enter raw text to analyze</label>
+          <textarea
+            id="queryInput"
+            rows="3"
+            placeholder="Enter raw text with typos, repeated punctuation, or conversational filler..."
+            required
+          ></textarea>
+
+          <div class="composer-bar">
+            <div class="sample-group" aria-label="Sample queries">
+              <span class="sample-label">Samples:</span>
+              <button type="button" class="sample-btn" data-text="my paymnet failed at chekout and i cant recieve my refund for invioce 1024">Billing typos</button>
+              <button type="button" class="sample-btn" data-text="So honestly I was just sitting at home drinking my morning coffee when I checked my banking app and saw a weird double deduction of 89 dollars from your website. I didn't even buy anything twice, so please reverse this charge and issue my refund as soon as possible.">Verbose filler</button>
+              <button type="button" class="sample-btn" data-text="the mobil app keeps crashin whenevr i open setings on my iphon">App crash</button>
+              <button type="button" class="sample-btn" data-text="i forgot my passwrd and the reset mesage is not arivin in my inbx">Password reset</button>
+              <button type="button" class="sample-btn" data-text="the delivry corier left the pakage in the rain and now the item is damagd">Damaged parcel</button>
+              <button type="button" class="sample-btn" data-text="my phone is not delivierec">Delivery typo</button>
+              <button type="button" class="sample-btn" data-text="maybe perhaps hello things">Low confidence</button>
+            </div>
+
+            <button type="submit" class="lime-btn" id="analyzeBtn">Run Pipeline &rarr;</button>
+          </div>
+        </form>
+
+        <div class="status-line" id="statusLine" style="display: none;">
+          <span class="status-dot"></span>
+          <span id="statusText">Running NLP pipeline...</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pipeline Inspection Band -->
+    <section class="band-charcoal" id="pipeline">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">02 / Lexical &amp; Classification Output</span>
+            <h2>Pipeline Trace</h2>
+          </div>
+          <span class="mono-meta" id="latencyMeta" style="display: none;">Latency: <strong id="latencyValue">0</strong> ms</span>
+        </div>
+
+        <!-- Idle State -->
+        <div class="empty-state" id="emptyState">
+          <p>Submit text in the Query Analyzer above or choose a sample query to inspect normalization, typo edits, POS lemmas, clause weights, and class probabilities.</p>
+        </div>
+
+        <!-- Active Output -->
+        <div id="resultsView" style="display: none;">
+          <!-- Summary Strip -->
+          <div class="summary-strip" id="summaryStrip">
+            <div class="summary-cell">
+              <span class="cell-label">Predicted Intent</span>
+              <span class="cell-value" id="summaryCategory">&mdash;</span>
+            </div>
+            <div class="summary-cell">
+              <span class="cell-label">Target Queue</span>
+              <span class="cell-value" id="summaryDepartment">&mdash;</span>
+            </div>
+            <div class="summary-cell">
+              <span class="cell-label">Confidence</span>
+              <span class="cell-value accent-value" id="summaryConfidence">&mdash;</span>
+            </div>
+            <div class="summary-cell">
+              <span class="cell-label">Route Status</span>
+              <span class="cell-value" id="summaryStatus">&mdash;</span>
+            </div>
+            <div class="summary-cell">
+              <span class="cell-label">Token Reduction</span>
+              <span class="cell-value" id="summaryReduction">0%</span>
+            </div>
+          </div>
+
+          <!-- Generated Template Response (Stage 07) -->
+          <article class="response-card" id="responseCard">
+            <div class="stage-top">
+              <span class="stage-num">07</span>
+              <h3>Generated Support Response</h3>
+              <span class="stage-tag" id="ticketRefBadge">#HR-00000</span>
+              <button type="button" class="text-btn" id="copyResponseBtn">Copy</button>
+            </div>
+            <pre class="response-body" id="generatedResponseBody"></pre>
+            <div class="response-tags" id="responseTags"></div>
+            <div class="response-meta" id="responseMeta"></div>
+          </article>
+
+          <!-- Stage Grid -->
+          <div class="stages-grid">
+            <!-- Stage 1 -->
+            <article class="stage-card">
+              <div class="stage-top">
+                <span class="stage-num">01</span>
+                <h3>Text Normalization</h3>
+                <span class="stage-tag" id="step1Tokens">0 tokens</span>
+              </div>
+              <p class="stage-desc">Strips emojis and URLs, collapses repeated punctuation, and normalizes quotation marks.</p>
+              <div class="mono-box" id="step1Cleaned"></div>
+            </article>
+
+            <!-- Stage 2 -->
+            <article class="stage-card">
+              <div class="stage-top">
+                <span class="stage-num">02</span>
+                <h3>Bigram Spelling Correction</h3>
+                <span class="stage-tag" id="typoBadge">0 edits</span>
+              </div>
+              <p class="stage-desc">Levenshtein candidate generation (d &isin; {1, 2}) scored with Laplace bigram probabilities.</p>
+              <div class="edits-list" id="typosList"></div>
+              <div class="mono-box" id="step2Corrected"></div>
+            </article>
+
+            <!-- Stage 3 -->
+            <article class="stage-card">
+              <div class="stage-top">
+                <span class="stage-num">03</span>
+                <h3>POS Tagging &amp; Lemmatization</h3>
+                <span class="stage-tag" id="densityBadge">Density: 0%</span>
+              </div>
+              <p class="stage-desc">Identifies content-bearing nouns and verbs and reduces surface forms to WordNet lemmas.</p>
+              <div class="pos-block">
+                <div class="pos-row">
+                  <span class="pos-key">Nouns</span>
+                  <div class="token-list" id="nounsContainer"></div>
+                </div>
+                <div class="pos-row">
+                  <span class="pos-key">Verbs</span>
+                  <div class="token-list" id="verbsContainer"></div>
+                </div>
+                <div class="pos-row">
+                  <span class="pos-key">Lemmas</span>
+                  <div class="token-list" id="lemmasContainer"></div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Stage 4 -->
+            <article class="stage-card">
+              <div class="stage-top">
+                <span class="stage-num">04</span>
+                <h3>Critical Clause Extraction</h3>
+                <span class="stage-tag" id="reductionBadge">0% reduced</span>
+              </div>
+              <p class="stage-desc">Segments clauses and scores each by N-gram typicality, TF-IDF weight, and content density.</p>
+              <div class="mono-box accent-box" id="step4Query"></div>
+              <div class="table-wrap">
+                <table class="clean-table">
+                  <thead>
+                    <tr>
+                      <th>Clause</th>
+                      <th>N-Gram</th>
+                      <th>TF-IDF</th>
+                      <th>Score</th>
+                    </tr>
+                  </thead>
+                  <tbody id="clauseTableBody"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <!-- Stage 5 -->
+            <article class="stage-card">
+              <div class="stage-top">
+                <span class="stage-num">05</span>
+                <h3>Naive Bayes Classification</h3>
+                <span class="stage-tag">TF-IDF (1,2)-grams</span>
+              </div>
+              <p class="stage-desc">Posterior probability distribution across all five support categories (&alpha; = 1.0).</p>
+              <div class="prob-list" id="probBarsContainer"></div>
+            </article>
+
+            <!-- Stage 6 -->
+            <article class="stage-card">
+              <div class="stage-top">
+                <span class="stage-num">06</span>
+                <h3>Confidence-Threshold Routing</h3>
+                <span class="stage-tag" id="routingStatusBadge">Routed</span>
+              </div>
+              <p class="stage-desc">Deterministic queue dispatch with low-confidence escalation to human review.</p>
+              <div class="routing-box" id="routingAlert">
+                <div class="routing-dept" id="routingDeptName">&mdash;</div>
+                <p class="routing-reason" id="routingReason"></p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Evaluation & Threshold Band -->
+    <section class="band-black" id="evaluation">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">03 / Corpus Benchmarks</span>
+            <h2>Model Evaluation &amp; Threshold</h2>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-cell">
+            <span class="metric-num" id="metricAccuracy">94.8%</span>
+            <span class="metric-label">5-Fold CV Accuracy</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-num" id="metricPrecision">94.7%</span>
+            <span class="metric-label">Weighted F1-Score</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-num" id="metricTypoAcc">86.5%</span>
+            <span class="metric-label">Typo Recovery Rate</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-num" id="metricRoutingAcc">87.5%</span>
+            <span class="metric-label">Routing Precision</span>
+          </div>
+        </div>
+
+        <div class="eval-split">
+          <div class="eval-block">
+            <h3 class="block-title">Confusion Matrix (Held-Out Set)</h3>
+            <div class="table-wrap">
+              <table class="matrix-table" id="cmTable">
+                <tbody id="cmTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="eval-block">
+            <h3 class="block-title">Escalation Confidence Threshold</h3>
+            <div class="threshold-row">
+              <span class="threshold-label">Minimum Posterior Probability</span>
+              <span class="threshold-value" id="thresholdValue">35%</span>
+            </div>
+            <div class="slider-controls">
+              <input type="range" id="thresholdSlider" min="0.2" max="0.8" step="0.05" value="0.35" />
+              <button type="button" class="outline-btn small-btn" id="saveThresholdBtn">Apply</button>
+            </div>
+            <p class="threshold-note" id="thresholdNote">
+              Predictions with maximum class probability below this threshold are routed to the Human Review / Triage Queue.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Editorial Footer -->
+  <footer class="site-footer" id="architecture">
+    <div class="container footer-top">
+      <div class="footer-col">
+        <h4>NLP Pipeline</h4>
+        <ul>
+          <li>Text Normalization</li>
+          <li>Levenshtein &amp; Bigram Correction</li>
+          <li>POS Tagging &amp; Lemmatization</li>
+          <li>Critical Clause Extraction</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Statistical Models</h4>
+        <ul>
+          <li>Laplace Bigram Language Model</li>
+          <li>Sublinear TF-IDF (1,2)-grams</li>
+          <li>Multinomial Naive Bayes</li>
+          <li>Threshold Escalation Router</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>API Endpoints</h4>
+        <ul>
+          <li><code>POST /api/process</code></li>
+          <li><code>GET /api/metrics</code></li>
+          <li><code>GET / POST /api/config</code></li>
+          <li><code>WS /ws</code></li>
+        </ul>
+      </div>
+      <div class="footer-mark-col">
+        <div class="footer-brand">
+          <span>Natural Language</span>
+          <span>Query Routing</span>
+        </div>
+        <svg width="36" height="44" viewBox="0 0 36 44" fill="none" aria-hidden="true">
+          <polyline points="6 14 18 5 30 14" stroke="#f8f8f8" stroke-width="2" stroke-linecap="square" />
+          <polyline points="6 22 18 13 30 22" stroke="#f8f8f8" stroke-width="2" stroke-linecap="square" />
+          <polyline points="6 30 18 21 30 30" stroke="#b4e817" stroke-width="2" stroke-linecap="square" />
+          <polyline points="6 38 18 29 30 38" stroke="#f8f8f8" stroke-width="2" stroke-linecap="square" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>&copy; 2026 NLP Query Normalization &amp; Routing &middot; Statistical NLP Pipeline</span>
+        <div class="footer-chevrons" aria-hidden="true">
+          <svg width="160" height="28" viewBox="0 0 160 28" fill="none">
+            <polyline points="8 24 24 10 40 24" stroke="#171717" stroke-width="2.5" />
+            <polyline points="48 24 64 10 80 24" stroke="#171717" stroke-width="2.5" />
+            <polyline points="88 24 104 10 120 24" stroke="#171717" stroke-width="2.5" />
+            <polyline points="128 24 144 10 160 24" stroke="#171717" stroke-width="2.5" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </footer>
 
   <script src="app.js"></script>
 </body>

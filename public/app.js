@@ -1,155 +1,112 @@
-// TriageFlow Enterprise Client Controller
-let ws = null;
-let reconnectTimer = null;
-let currentConfig = { confidence_threshold: 0.35 };
-let ticketCounter = 8921;
+// Statistical NLP Query Normalization & Routing Workbench
 
-const isVercel = window.location.hostname.includes("vercel.app") || window.location.protocol === "file:";
+let ws = null;
+const isStaticHost = window.location.hostname.includes("vercel.app") || window.location.protocol === "file:";
 
 document.addEventListener("DOMContentLoaded", () => {
-  initGatewayConnection();
-  setupEventHandlers();
-  fetchTelemetryConfig();
+  initWebSocket();
+  setupHandlers();
+  loadMetricsAndConfig();
 });
 
-// -------------------------------------------------------------
-// Gateway Connection (WebSocket for Localhost, Cloud REST for Vercel)
-// -------------------------------------------------------------
-function initGatewayConnection() {
-  const wsStatusEl = document.getElementById("wsStatus");
-  const wsTextEl = wsStatusEl.querySelector(".status-label");
-
-  if (isVercel) {
-    wsStatusEl.className = "status-indicator";
-    wsTextEl.textContent = "Cloud Gateway Active";
-    return;
-  }
+function initWebSocket() {
+  if (isStaticHost) return;
 
   const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
   const wsUrl = `${protocol}//${window.location.host}/ws`;
 
   try {
     ws = new WebSocket(wsUrl);
-
-    ws.onopen = () => {
-      wsStatusEl.className = "status-indicator";
-      wsTextEl.textContent = "Live WS Gateway Connected";
-      if (reconnectTimer) {
-        clearTimeout(reconnectTimer);
-        reconnectTimer = null;
-      }
-    };
-
     ws.onmessage = (event) => {
       try {
         const data = JSON.parse(event.data);
-        handleStreamPayload(data);
-      } catch (e) {
-        console.error("Payload parse error:", e);
+        if (data.type === "stage_update") {
+          setStatus(true, data.message);
+        } else if (data.type === "pipeline_complete") {
+          setStatus(false);
+          setSubmitEnabled(true);
+          renderPipelineResult(data.result);
+        } else if (data.type === "error") {
+          setStatus(true, "Error: " + data.error);
+          setSubmitEnabled(true);
+        }
+      } catch (err) {
+        console.error("WebSocket payload parse error:", err);
       }
     };
-
     ws.onclose = () => {
-      wsStatusEl.className = "status-indicator";
-      wsTextEl.textContent = "REST Microservice Active";
+      ws = null;
     };
-
     ws.onerror = () => {
-      wsStatusEl.className = "status-indicator";
-      wsTextEl.textContent = "REST Microservice Active";
+      ws = null;
     };
   } catch (err) {
-    wsStatusEl.className = "status-indicator";
-    wsTextEl.textContent = "REST Microservice Active";
+    ws = null;
   }
 }
 
-function handleStreamPayload(data) {
-  const progressBar = document.getElementById("pipelineProgress");
-  const progressText = document.getElementById("pipelineProgressText");
-
-  if (data.type === "stage_update") {
-    progressBar.style.display = "flex";
-    progressText.textContent = data.message;
-  } else if (data.type === "pipeline_complete") {
-    progressBar.style.display = "none";
-    renderProcessedTicket(data.result);
-  } else if (data.type === "error") {
-    progressBar.style.display = "none";
-    appendConsoleError(data.error);
-  }
-}
-
-// -------------------------------------------------------------
-// Event Handlers
-// -------------------------------------------------------------
-function setupEventHandlers() {
-  const chatForm = document.getElementById("chatForm");
-  const chatInput = document.getElementById("chatInput");
-  const clearBtn = document.getElementById("clearChatBtn");
-  const toggleMetricsBtn = document.getElementById("toggleMetricsBtn");
-  const closeMetricsBtn = document.getElementById("closeMetricsBtn");
-  const metricsModal = document.getElementById("metricsModal");
-  const saveThresholdBtn = document.getElementById("saveThresholdBtn");
+function setupHandlers() {
+  const form = document.getElementById("nlpForm");
+  const input = document.getElementById("queryInput");
+  const clearBtn = document.getElementById("clearInputBtn");
+  const jumpBtn = document.getElementById("jumpAnalyzerBtn");
   const thresholdSlider = document.getElementById("thresholdSlider");
   const thresholdValue = document.getElementById("thresholdValue");
+  const saveThresholdBtn = document.getElementById("saveThresholdBtn");
+  const copyResponseBtn = document.getElementById("copyResponseBtn");
+  const sampleButtons = document.querySelectorAll(".sample-btn");
 
-  chatForm.addEventListener("submit", (e) => {
+  if (copyResponseBtn) {
+    copyResponseBtn.addEventListener("click", async () => {
+      const text = document.getElementById("generatedResponseBody").textContent || "";
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        copyResponseBtn.textContent = "Copied";
+        setTimeout(() => { copyResponseBtn.textContent = "Copy"; }, 1200);
+      } catch {
+        copyResponseBtn.textContent = "Copy";
+      }
+    });
+  }
+
+  if (jumpBtn) {
+    jumpBtn.addEventListener("click", () => {
+      setTimeout(() => input.focus(), 150);
+    });
+  }
+
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const text = chatInput.value.trim();
+    const text = input.value.trim();
     if (!text) return;
-    submitTicket(text);
-    chatInput.value = "";
+    runPipeline(text);
   });
 
-  chatInput.addEventListener("keydown", (e) => {
+  input.addEventListener("keydown", (e) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
-      chatForm.dispatchEvent(new Event("submit"));
+      form.dispatchEvent(new Event("submit"));
     }
   });
 
-  document.querySelectorAll(".scenario-chip").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      const presetText = chip.getAttribute("data-text");
-      if (presetText) {
-        chatInput.value = presetText;
-        submitTicket(presetText);
-      }
+  sampleButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      sampleButtons.forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      const preset = btn.getAttribute("data-text") || "";
+      input.value = preset;
+      runPipeline(preset);
     });
   });
 
   clearBtn.addEventListener("click", () => {
-    const container = document.getElementById("messagesContainer");
-    ticketCounter++;
-    document.getElementById("currentTicketId").textContent = `#TCK-${ticketCounter}`;
-    container.innerHTML = `
-      <div class="thread-entry bot-entry system-intro">
-        <div class="entry-header">
-          <span class="entry-sender">TriageFlow Dispatcher</span>
-          <span class="entry-time">Console Reset</span>
-        </div>
-        <div class="entry-body">
-          <p>Console cleared. Inbound ticket stream ready for next simulation.</p>
-        </div>
-      </div>
-    `;
-    document.getElementById("emptyInspector").style.display = "flex";
-    document.getElementById("pipelineStepsView").style.display = "none";
-    document.getElementById("latencyBadge").style.display = "none";
-  });
-
-  toggleMetricsBtn.addEventListener("click", () => {
-    metricsModal.style.display = "flex";
-    fetchTelemetryConfig();
-  });
-
-  closeMetricsBtn.addEventListener("click", () => {
-    metricsModal.style.display = "none";
-  });
-
-  metricsModal.addEventListener("click", (e) => {
-    if (e.target === metricsModal) metricsModal.style.display = "none";
+    input.value = "";
+    sampleButtons.forEach((b) => b.classList.remove("is-active"));
+    setStatus(false);
+    document.getElementById("emptyState").style.display = "block";
+    document.getElementById("resultsView").style.display = "none";
+    document.getElementById("latencyMeta").style.display = "none";
   });
 
   thresholdSlider.addEventListener("input", (e) => {
@@ -157,269 +114,224 @@ function setupEventHandlers() {
   });
 
   saveThresholdBtn.addEventListener("click", async () => {
-    const newThresh = parseFloat(thresholdSlider.value);
+    const threshold = parseFloat(thresholdSlider.value);
+    const note = document.getElementById("thresholdNote");
     try {
       const res = await fetch("/api/config", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ threshold: newThresh })
+        body: JSON.stringify({ threshold })
       });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
-      currentConfig.confidence_threshold = data.confidence_threshold;
-      alert(`Escalation threshold updated to ${Math.round(data.confidence_threshold * 100)}%`);
-    } catch (e) {
-      alert("Configuration update failed: " + e.message);
+      const pct = Math.round(data.confidence_threshold * 100);
+      thresholdValue.textContent = pct + "%";
+      note.textContent = `Active escalation threshold updated to ${pct}%. Re-run a query to evaluate with the new threshold.`;
+    } catch (err) {
+      note.textContent = "Failed to update threshold: " + err.message;
     }
   });
 }
 
-// -------------------------------------------------------------
-// Ticket Ingestion & Execution
-// -------------------------------------------------------------
-async function submitTicket(text) {
-  ticketCounter++;
-  const ticketId = `#TCK-${ticketCounter}`;
-  document.getElementById("currentTicketId").textContent = ticketId;
+function setStatus(visible, text = "") {
+  const line = document.getElementById("statusLine");
+  const label = document.getElementById("statusText");
+  line.style.display = visible ? "flex" : "none";
+  if (text) label.textContent = text;
+}
 
-  appendUserEntry(text, ticketId);
+function setSubmitEnabled(enabled) {
+  const btn = document.getElementById("analyzeBtn");
+  btn.disabled = !enabled;
+  btn.textContent = enabled ? "Run Pipeline →" : "Processing...";
+}
 
-  const progressBar = document.getElementById("pipelineProgress");
-  const progressText = document.getElementById("pipelineProgressText");
-  progressBar.style.display = "flex";
-  progressText.textContent = "Stage 1: Normalizing and evaluating lexical tokens...";
+async function runPipeline(text) {
+  setSubmitEnabled(false);
+  setStatus(true, "Executing 6-stage NLP pipeline...");
 
-  if (!isVercel && ws && ws.readyState === WebSocket.OPEN) {
+  if (!isStaticHost && ws && ws.readyState === WebSocket.OPEN) {
     ws.send(JSON.stringify({ message: text }));
-  } else {
-    try {
-      const response = await fetch("/api/process", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text }),
-      });
-      if (!response.ok) throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-      const result = await response.json();
-      progressBar.style.display = "none";
-      renderProcessedTicket(result);
-    } catch (err) {
-      progressBar.style.display = "none";
-      appendConsoleError("Processing pipeline error: " + err.message);
-    }
+    return;
+  }
+
+  try {
+    const res = await fetch("/api/process", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: text })
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}: ${res.statusText}`);
+    const result = await res.json();
+    setStatus(false);
+    renderPipelineResult(result);
+  } catch (err) {
+    setStatus(true, "Pipeline error: " + err.message);
+  } finally {
+    setSubmitEnabled(true);
   }
 }
 
-function appendUserEntry(text, ticketId) {
-  const container = document.getElementById("messagesContainer");
-  const entry = document.createElement("div");
-  entry.className = "thread-entry user-entry";
-  entry.innerHTML = `
-    <div class="entry-header">
-      <span class="entry-sender">Inbound Query (${ticketId})</span>
-      <span class="entry-time">${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
-    </div>
-    <div class="entry-body">${escapeHtml(text)}</div>
-  `;
-  container.appendChild(entry);
-  container.scrollTop = container.scrollHeight;
-}
+function renderPipelineResult(result) {
+  document.getElementById("emptyState").style.display = "none";
+  document.getElementById("resultsView").style.display = "block";
 
-function appendConsoleError(errorText) {
-  const container = document.getElementById("messagesContainer");
-  const entry = document.createElement("div");
-  entry.className = "thread-entry bot-entry";
-  entry.style.borderColor = "var(--danger)";
-  entry.innerHTML = `
-    <div class="entry-header">
-      <span class="entry-sender" style="color: var(--danger)">System Exception</span>
-    </div>
-    <div class="entry-body">${escapeHtml(errorText)}</div>
-  `;
-  container.appendChild(entry);
-  container.scrollTop = container.scrollHeight;
-}
+  const latencyMeta = document.getElementById("latencyMeta");
+  latencyMeta.style.display = "inline";
+  document.getElementById("latencyValue").textContent = result.metadata.processing_time_ms;
 
-// -------------------------------------------------------------
-// Telemetry & Results Rendering
-// -------------------------------------------------------------
-function renderProcessedTicket(result) {
-  const container = document.getElementById("messagesContainer");
-  const botEntry = document.createElement("div");
-  botEntry.className = "thread-entry bot-entry";
+  const s1 = result.step_1_clean;
+  const s2 = result.step_2_spelling;
+  const s3 = result.step_3_linguistics;
+  const s4 = result.step_4_clauses;
+  const s5 = result.step_5_classification;
+  const s6 = result.step_6_routing;
+  const s7 = result.step_7_response;
 
-  const routing = result.step_6_routing;
-  const classification = result.step_5_classification;
-  const llm = result.step_7_llm_draft;
-  const spelling = result.step_2_spelling;
-  const reduction = result.step_4_clauses.reduction;
+  // Summary strip
+  document.getElementById("summaryCategory").textContent = s5.predicted_category;
+  document.getElementById("summaryDepartment").textContent = s6.target_department;
+  document.getElementById("summaryConfidence").textContent = s5.confidence_percentage;
+  document.getElementById("summaryStatus").textContent = s6.route_status;
+  document.getElementById("summaryReduction").textContent = `${s4.reduction.word_reduction_percent}%`;
 
-  const isEscalated = routing.is_low_confidence;
-  const statusPillClass = isEscalated ? "pill-escalated" : "pill-routed";
+  // Stage 7: Generated Support Response
+  if (s7) {
+    const responseCard = document.getElementById("responseCard");
+    responseCard.className = s6.is_low_confidence ? "response-card is-escalated" : "response-card";
+    document.getElementById("ticketRefBadge").textContent = s7.ticket_reference || "";
+    document.getElementById("generatedResponseBody").textContent = s7.generated_response || "";
 
-  botEntry.innerHTML = `
-    <div class="entry-header">
-      <span class="entry-sender">TriageFlow Tier-1 Response</span>
-      <span class="entry-time">${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
-    </div>
-    <div class="entry-body" style="white-space: pre-wrap;">${escapeHtml(llm.draft_reply)}</div>
-    <div class="entry-pills">
-      <span class="pill ${statusPillClass}">Queue: ${escapeHtml(routing.target_department)}</span>
-      <span class="pill pill-category">Intent: ${escapeHtml(classification.predicted_category)} (${classification.confidence_percentage})</span>
-      ${spelling.has_corrections ? `<span class="pill" style="color: #fbbf24;">${spelling.stats.corrected_count} typos fixed</span>` : ''}
-      ${reduction.word_reduction_percent > 5 ? `<span class="pill" style="color: #34d399;">-${reduction.word_reduction_percent}% tokens</span>` : ''}
-    </div>
-    <div class="entry-telemetry-meta">Latency: ${result.metadata.processing_time_ms}ms &bull; Status: ${escapeHtml(routing.route_status)}</div>
-  `;
-  container.appendChild(botEntry);
-  container.scrollTop = container.scrollHeight;
+    const tagsEl = document.getElementById("responseTags");
+    const queueClass = s6.is_low_confidence ? "is-escalated" : "is-routed";
+    const typosFixed = s2.stats ? s2.stats.corrected_count : 0;
+    tagsEl.innerHTML = `
+      <span class="resp-tag ${queueClass}">Queue: ${escapeHtml(s6.target_department)}</span>
+      <span class="resp-tag is-intent">Intent: ${escapeHtml(s5.predicted_category)} (${escapeHtml(s5.confidence_percentage)})</span>
+      ${typosFixed > 0 ? `<span class="resp-tag is-typo">${typosFixed} typos fixed</span>` : ""}
+    `;
+    document.getElementById("responseMeta").textContent =
+      `Latency: ${result.metadata.processing_time_ms}ms · Status: ${s6.route_status}`;
+  }
 
-  // Reveal Telemetry Pane
-  document.getElementById("emptyInspector").style.display = "none";
-  document.getElementById("pipelineStepsView").style.display = "flex";
+  // Stage 1: Normalization
+  document.getElementById("step1Tokens").textContent = `${s1.tokens_count} tokens`;
+  document.getElementById("step1Cleaned").textContent = s1.cleaned_text;
 
-  // Latency Pill
-  const latencyBadge = document.getElementById("latencyBadge");
-  const latencyVal = document.getElementById("latencyValue");
-  latencyBadge.style.display = "inline-flex";
-  latencyVal.textContent = result.metadata.processing_time_ms;
+  // Stage 2: Bigram Spelling Correction
+  document.getElementById("typoBadge").textContent = `${s2.stats.corrected_count} fixed`;
+  document.getElementById("step2Corrected").textContent = s2.corrected_text;
 
-  // Stage 1: Clean
-  document.getElementById("step1Cleaned").textContent = result.step_1_clean.cleaned_text;
-  document.getElementById("step1TokensCount").textContent = `${result.step_1_clean.tokens_count} tokens`;
-
-  // Stage 2: Spelling
-  const typoBadge = document.getElementById("typoBadge");
   const typosList = document.getElementById("typosList");
-  const step2Corrected = document.getElementById("step2Corrected");
-
-  typoBadge.textContent = `${spelling.stats.corrected_count} typos repaired`;
-  step2Corrected.textContent = spelling.corrected_text;
-
   typosList.innerHTML = "";
-  if (spelling.corrections && spelling.corrections.length > 0) {
-    spelling.corrections.forEach((c) => {
-      const item = document.createElement("span");
-      item.className = "typo-item";
-      item.innerHTML = `
-        <span>${escapeHtml(c.original)}</span>
-        <span class="typo-arrow">&rarr;</span>
-        <span class="typo-fixed">${escapeHtml(c.corrected)}</span>
-        <span class="typo-dist">(d=${c.edit_distance})</span>
-      `;
-      typosList.appendChild(item);
+  if (s2.corrections && s2.corrections.length > 0) {
+    s2.corrections.forEach((c) => {
+      const chip = document.createElement("span");
+      chip.className = "edit-chip";
+      if (c.status === "corrected") {
+        chip.innerHTML = `<span class="orig">${escapeHtml(c.original)}</span> &rarr; <span class="fixed">${escapeHtml(c.corrected)}</span> <span class="dist">d=${c.edit_distance}</span>`;
+      } else {
+        chip.innerHTML = `<span>${escapeHtml(c.original)}</span> <span class="dist">(OOV)</span>`;
+      }
+      typosList.appendChild(chip);
     });
   } else {
-    typosList.innerHTML = `<span style="font-size: 0.74rem; color: var(--text-muted); font-family: var(--font-mono);">Zero lexical anomalies detected.</span>`;
+    typosList.innerHTML = `<span class="token-pill muted">No out-of-vocabulary typos detected</span>`;
   }
 
-  // Stage 3: Syntactic POS
-  const densityBadge = document.getElementById("densityBadge");
-  const nounsContainer = document.getElementById("nounsContainer");
-  const verbsContainer = document.getElementById("verbsContainer");
+  // Stage 3: POS & Lemmas
+  const densityPct = Math.round(s3.content_density * 100);
+  document.getElementById("densityBadge").textContent = `Density: ${densityPct}%`;
 
-  const densityPct = Math.round(result.step_3_linguistics.content_density * 100);
-  densityBadge.textContent = `Content Density: ${densityPct}%`;
+  renderTokenPills("nounsContainer", s3.nouns, "None");
+  renderTokenPills("verbsContainer", s3.verbs, "None");
 
-  nounsContainer.innerHTML = "";
-  result.step_3_linguistics.nouns.forEach((noun) => {
-    const badge = document.createElement("span");
-    badge.className = "pos-badge noun-badge";
-    badge.textContent = noun;
-    nounsContainer.appendChild(badge);
-  });
-  if (result.step_3_linguistics.nouns.length === 0) {
-    nounsContainer.innerHTML = `<span style="color: var(--text-muted); font-size: 0.72rem;">None</span>`;
+  const lemmasContainer = document.getElementById("lemmasContainer");
+  lemmasContainer.innerHTML = "";
+  if (s3.sample_lemmas && s3.sample_lemmas.length > 0) {
+    s3.sample_lemmas.forEach((item) => {
+      const pill = document.createElement("span");
+      pill.className = "token-pill";
+      pill.textContent = `${item.word} → ${item.lemma} [${item.pos}]`;
+      lemmasContainer.appendChild(pill);
+    });
+  } else {
+    lemmasContainer.innerHTML = `<span class="token-pill muted">None</span>`;
   }
 
-  verbsContainer.innerHTML = "";
-  result.step_3_linguistics.verbs.forEach((verb) => {
-    const badge = document.createElement("span");
-    badge.className = "pos-badge verb-badge";
-    badge.textContent = verb;
-    verbsContainer.appendChild(badge);
-  });
-  if (result.step_3_linguistics.verbs.length === 0) {
-    verbsContainer.innerHTML = `<span style="color: var(--text-muted); font-size: 0.72rem;">None</span>`;
-  }
+  // Stage 4: Clause Extraction
+  document.getElementById("reductionBadge").textContent = `${s4.reduction.word_reduction_percent}% reduced`;
+  document.getElementById("step4Query").textContent = s4.critical_query;
 
-  // Stage 4: Critical Clauses
-  const reductionBadge = document.getElementById("reductionBadge");
-  const step4Query = document.getElementById("step4Query");
   const clauseTableBody = document.getElementById("clauseTableBody");
-
-  reductionBadge.textContent = `Token savings: ${reduction.word_reduction_percent}%`;
-  step4Query.textContent = result.step_4_clauses.critical_query;
-
   clauseTableBody.innerHTML = "";
-  const scoredClauses = result.step_4_clauses.scored_clauses;
-  if (scoredClauses && scoredClauses.length > 0) {
-    scoredClauses.forEach((sc) => {
-      const isSelected = result.step_4_clauses.selected_clauses.includes(sc.text);
-      const row = document.createElement("tr");
-      if (isSelected) row.className = "selected-row";
-      row.innerHTML = `
-        <td title="${escapeHtml(sc.text)}">${escapeHtml(truncate(sc.text, 30))}</td>
+  const selected = s4.selected_clauses || [];
+  if (s4.scored_clauses && s4.scored_clauses.length > 0) {
+    s4.scored_clauses.forEach((sc) => {
+      const isSelected = selected.includes(sc.text);
+      const tr = document.createElement("tr");
+      if (isSelected) tr.className = "is-selected";
+      tr.innerHTML = `
+        <td title="${escapeHtml(sc.text)}">${escapeHtml(truncate(sc.text, 40))}</td>
         <td>${sc.ngram_score}</td>
         <td>${sc.tfidf_score}</td>
-        <td><strong>${sc.combined_score}</strong> ${isSelected ? '✓' : ''}</td>
+        <td>${sc.combined_score}${isSelected ? " *" : ""}</td>
       `;
-      clauseTableBody.appendChild(row);
+      clauseTableBody.appendChild(tr);
     });
   } else {
-    clauseTableBody.innerHTML = `<tr><td colspan="4" style="color: var(--text-muted);">Atomic single-clause message.</td></tr>`;
+    clauseTableBody.innerHTML = `<tr><td colspan="4">Single-clause input (retained intact).</td></tr>`;
   }
 
-  // Stage 5 & 6: Classification & Routing
-  const routingAlert = document.getElementById("routingAlert");
-  const routingDeptName = document.getElementById("routingDeptName");
-  const routingReason = document.getElementById("routingReason");
-  const routingStatusBadge = document.getElementById("routingStatusBadge");
-  const probBarsContainer = document.getElementById("probBarsContainer");
-
-  routingAlert.className = isEscalated ? "routing-decision-card escalated" : "routing-decision-card";
-  routingStatusBadge.textContent = routing.route_status;
-  routingDeptName.textContent = routing.target_department;
-  routingReason.textContent = routing.routing_reason;
-
-  probBarsContainer.innerHTML = "";
-  const probs = classification.all_probabilities;
-  const topCat = classification.predicted_category;
-
-  for (const [cat, prob] of Object.entries(probs)) {
-    const pct = Math.round(prob * 100);
-    const isTop = cat === topCat;
+  // Stage 5: Classification Probabilities
+  const probContainer = document.getElementById("probBarsContainer");
+  probContainer.innerHTML = "";
+  const topCategory = s5.predicted_category;
+  for (const [cat, prob] of Object.entries(s5.all_probabilities)) {
+    const pct = (prob * 100).toFixed(1);
+    const isTop = cat === topCategory;
     const row = document.createElement("div");
-    row.className = "prob-line";
+    row.className = "prob-item";
     row.innerHTML = `
-      <div class="prob-meta">
-        <span class="prob-class">${escapeHtml(cat)}</span>
-        <span class="prob-val">${pct}%</span>
+      <div class="prob-header">
+        <span class="prob-name">${escapeHtml(cat)}</span>
+        <span class="prob-pct">${pct}%</span>
       </div>
-      <div class="prob-track">
-        <div class="prob-fill ${isTop ? 'is-winner' : ''}" style="width: ${pct}%"></div>
+      <div class="prob-bar-bg">
+        <div class="prob-bar-fill ${isTop ? "is-top" : ""}" style="width: ${Math.min(100, prob * 100)}%"></div>
       </div>
     `;
-    probBarsContainer.appendChild(row);
+    probContainer.appendChild(row);
   }
 
-  // Stage 7: LLM Synthesis
-  const llmReplyBox = document.getElementById("llmReplyBox");
-  const llmSourceBadge = document.getElementById("llmSourceBadge");
-  const promptText = document.getElementById("promptText");
-
-  llmReplyBox.textContent = llm.draft_reply;
-  llmSourceBadge.textContent = llm.source.includes("gemini") ? "Gemini 1.5 Flash" : "Deterministic Engine";
-  promptText.textContent = llm.prompt_used;
+  // Stage 6: Routing Decision
+  const routingBox = document.getElementById("routingAlert");
+  routingBox.className = s6.is_low_confidence ? "routing-box is-escalated" : "routing-box";
+  document.getElementById("routingStatusBadge").textContent = s6.route_status;
+  document.getElementById("routingDeptName").textContent = s6.target_department;
+  document.getElementById("routingReason").textContent = s6.routing_reason;
 }
 
-// -------------------------------------------------------------
-// Telemetry & Config Retrieval
-// -------------------------------------------------------------
-async function fetchTelemetryConfig() {
+function renderTokenPills(containerId, items, emptyLabel) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = "";
+  if (items && items.length > 0) {
+    items.forEach((word) => {
+      const span = document.createElement("span");
+      span.className = "token-pill";
+      span.textContent = word;
+      el.appendChild(span);
+    });
+  } else {
+    el.innerHTML = `<span class="token-pill muted">${emptyLabel}</span>`;
+  }
+}
+
+async function loadMetricsAndConfig() {
   try {
-    const configRes = await fetch("/api/config");
-    if (configRes.ok) {
-      const cfg = await configRes.json();
-      currentConfig = cfg;
+    const cfgRes = await fetch("/api/config");
+    if (cfgRes.ok) {
+      const cfg = await cfgRes.json();
       const slider = document.getElementById("thresholdSlider");
       const valLabel = document.getElementById("thresholdValue");
       if (slider && cfg.confidence_threshold !== undefined) {
@@ -452,19 +364,19 @@ async function fetchTelemetryConfig() {
         }
       }
     }
-  } catch (e) {
-    console.warn("Telemetry fetch error:", e);
+  } catch (err) {
+    console.warn("Unable to load evaluation metrics:", err);
   }
 }
 
 function renderConfusionMatrix(cmData) {
-  const tableBody = document.getElementById("cmTableBody");
-  if (!tableBody) return;
+  const tbody = document.getElementById("cmTableBody");
+  if (!tbody) return;
 
   const labels = cmData.labels;
   const matrix = cmData.matrix;
 
-  let html = `<tr><th>Actual \\ Predicted</th>`;
+  let html = `<tr><th>Actual \\ Pred</th>`;
   labels.forEach((l) => {
     html += `<th>${escapeHtml(l.substring(0, 7))}</th>`;
   });
@@ -475,21 +387,19 @@ function renderConfusionMatrix(cmData) {
     for (let j = 0; j < labels.length; j++) {
       const val = matrix[i][j];
       const isDiag = i === j;
-      const bg = isDiag && val > 0 ? "rgba(16, 185, 129, 0.15)" : "";
-      html += `<td style="background: ${bg}; font-weight: ${isDiag ? '600' : 'normal'}">${val}</td>`;
+      const bg = isDiag && val > 0 ? "rgba(180, 232, 23, 0.14)" : "transparent";
+      const color = isDiag && val > 0 ? "#b4e817" : "#a3a3a3";
+      html += `<td style="background: ${bg}; color: ${color}; font-weight: ${isDiag ? "600" : "400"}">${val}</td>`;
     }
     html += `</tr>`;
   }
 
-  tableBody.innerHTML = html;
+  tbody.innerHTML = html;
 }
 
-// -------------------------------------------------------------
-// String Utilities
-// -------------------------------------------------------------
 function escapeHtml(str) {
   if (!str) return "";
-  return str
+  return String(str)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")

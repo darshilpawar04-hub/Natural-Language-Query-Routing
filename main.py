@@ -1,4 +1,4 @@
-"""FastAPI Application: REST & WebSocket endpoints for the Intelligent Customer Support Agent."""
+"""FastAPI Application: REST & WebSocket endpoints for the NLP Text Normalization & Routing Pipeline."""
 import sys
 from pathlib import Path
 
@@ -19,8 +19,8 @@ from src.pipeline.coordinator import PipelineCoordinator
 from src.config import STATIC_DIR, MODELS_DIR, DEPARTMENT_MAPPING, CONFIDENCE_THRESHOLD
 
 app = FastAPI(
-    title="Intelligent Customer Support Auto-Correct & Query Routing Agent",
-    description="NLP-powered preprocessing, spelling correction, critical clause extraction, and Naive Bayes query routing before LLM generation.",
+    title="NLP Query Normalization & Routing Engine",
+    description="Statistical NLP pipeline for text normalization, context-aware spelling correction, POS/lemmatization, critical clause extraction, and Naive Bayes query routing.",
     version="1.0.0"
 )
 
@@ -52,17 +52,35 @@ class UpdateMappingRequest(BaseModel):
 
 @app.get("/")
 async def get_index():
-    """Serve the chat widget application."""
+    """Serve the NLP pipeline web interface."""
     index_file = STATIC_DIR / "index.html"
     if not index_file.exists():
         raise HTTPException(status_code=404, detail="Frontend index.html not found.")
     return FileResponse(index_file)
 
 
+@app.get("/style.css")
+async def get_style():
+    """Serve stylesheet at root for parity with static hosting."""
+    css_file = STATIC_DIR / "style.css"
+    if not css_file.exists():
+        raise HTTPException(status_code=404, detail="Stylesheet not found.")
+    return FileResponse(css_file)
+
+
+@app.get("/app.js")
+async def get_script():
+    """Serve client script at root for parity with static hosting."""
+    js_file = STATIC_DIR / "app.js"
+    if not js_file.exists():
+        raise HTTPException(status_code=404, detail="Script not found.")
+    return FileResponse(js_file)
+
+
 @app.post("/api/process")
 async def process_query(request: ProcessRequest):
     """
-    REST endpoint to process a customer message through the 6-step NLP pipeline and LLM.
+    REST endpoint to process a raw text query through the 6-step statistical NLP pipeline.
     """
     if not request.message.strip():
         raise HTTPException(status_code=400, detail="Message cannot be empty.")
@@ -172,8 +190,8 @@ async def websocket_endpoint(websocket: WebSocket):
 
             await websocket.send_json({
                 "type": "stage_update",
-                "stage": "step_7_llm_draft",
-                "message": "Step 7: Synthesizing drafted response for support agent..."
+                "stage": "step_7_response",
+                "message": "Step 7: Generating deterministic template response..."
             })
             await asyncio.sleep(0.05)
 
